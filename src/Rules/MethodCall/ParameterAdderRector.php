@@ -33,6 +33,8 @@ final class ParameterAdderRector extends AbstractRector implements ConfigurableR
      */
     public function refactor(Node $node): ?Node
     {
+        $this->hasChanged = false;
+
         foreach ($this->configuration as $config) {
             if (!$this->isObjectTypeMatch($node, $config->getObjectType())) {
                 continue;

@@ -15,6 +15,8 @@ use Webmozart\Assert\Assert;
 
 final class ParameterPrependerRector extends AbstractRector implements ConfigurableRectorInterface
 {
+    private const PREPENDED = 'fsylum_parameter_prepended';
+
     /**
      * @var array<FunctionParameterPrepender>
      */
@@ -30,6 +32,11 @@ final class ParameterPrependerRector extends AbstractRector implements Configura
      */
     public function refactor(Node $node): ?Node
     {
+        // Rector >= 2.8 re-runs rules until a fixed point; prepend only once per call
+        if ($node->getAttribute(self::PREPENDED) === true) {
+            return null;
+        }
+
         $hasChanged = false;
 
         foreach ($this->configuration as $config) {
@@ -51,6 +58,8 @@ final class ParameterPrependerRector extends AbstractRector implements Configura
         if (!$hasChanged) {
             return null;
         }
+
+        $node->setAttribute(self::PREPENDED, true);
 
         return $node;
     }

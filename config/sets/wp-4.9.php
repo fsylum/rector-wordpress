@@ -1,7 +1,7 @@
 <?php
 
-use Rector\Arguments\Rector\FuncCall\FunctionArgumentDefaultValueReplacerRector;
-use Rector\Arguments\ValueObject\ReplaceFuncCallArgumentDefaultValue;
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
@@ -15,8 +15,8 @@ return static function (RectorConfig $rectorConfig): void {
         new RemoveFuncCallArg('term_description', 1),
     ]);
 
-    $rectorConfig->ruleWithConfiguration(FunctionArgumentDefaultValueReplacerRector::class, [
-        new ReplaceFuncCallArgumentDefaultValue('add_action', 0, 'refresh_blog_details', 'clean_site_cache'),
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_action', 0, 'refresh_blog_details', 'clean_site_cache'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [

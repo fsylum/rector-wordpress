@@ -3,8 +3,8 @@
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterPrependerRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ReturnFirstArgumentRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
-use Rector\Arguments\Rector\FuncCall\FunctionArgumentDefaultValueReplacerRector;
-use Rector\Arguments\ValueObject\ReplaceFuncCallArgumentDefaultValue;
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -14,11 +14,11 @@ use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
-    $rectorConfig->ruleWithConfiguration(FunctionArgumentDefaultValueReplacerRector::class, [
-        new ReplaceFuncCallArgumentDefaultValue('add_settings_field', 3, 'misc', 'general'),
-        new ReplaceFuncCallArgumentDefaultValue('add_settings_section', 3, 'misc', 'general'),
-        new ReplaceFuncCallArgumentDefaultValue('register_setting', 0, 'misc', 'general'),
-        new ReplaceFuncCallArgumentDefaultValue('unregister_setting', 0, 'misc', 'general'),
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_settings_field', 3, 'misc', 'general'),
+        new FunctionArgumentValueReplacement('add_settings_section', 3, 'misc', 'general'),
+        new FunctionArgumentValueReplacement('register_setting', 0, 'misc', 'general'),
+        new FunctionArgumentValueReplacement('unregister_setting', 0, 'misc', 'general'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
