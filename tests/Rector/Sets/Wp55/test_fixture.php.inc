@@ -25,7 +25,7 @@ wp_filter_content_tags('foo');
 $type = 'check';
 $action = "wp_blacklist_{$type}";
 
-add_action('wp_check_comment_disallowed_list', 'cb');
+add_action($action, 'cb');
 add_filter('allowed_options', '__return_empty_array');
 
 ?>

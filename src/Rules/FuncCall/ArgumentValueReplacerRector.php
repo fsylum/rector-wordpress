@@ -4,10 +4,14 @@ namespace Fsylum\RectorWordPress\Rules\FuncCall;
 
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use PhpParser\Node;
+use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Scalar\String_;
+use PHPStan\Reflection\FunctionReflection;
+use PHPStan\Reflection\ParametersAcceptorSelector;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
+use Rector\Reflection\ReflectionResolver;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
 use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 use Webmozart\Assert\Assert;
@@ -21,6 +25,8 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
      * @var array<FunctionArgumentValueReplacement>
      */
     private array $configuration = [];
+
+    public function __construct(private readonly ReflectionResolver $reflectionResolver) {}
 
     public function getNodeTypes(): array
     {
@@ -37,24 +43,15 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
         }
 
         $hasChanged = false;
-        $args       = $node->getArgs();
 
         foreach ($this->configuration as $config) {
             if (!$this->isName($node->name, $config->getFunction())) {
                 continue;
             }
 
-            $arg = $args[$config->getPosition()] ?? null;
+            $arg = $this->findArgAtPosition($node, $config->getPosition());
 
-            // named arguments may be reordered, so only positional ones are matched
-            if ($arg === null || $arg->name !== null) {
-                continue;
-            }
-
-            // resolved through the type, so a variable holding the old value is matched too
-            $values = $this->getType($arg->value)->getConstantStrings();
-
-            if (count($values) !== 1 || $values[0]->getValue() !== $config->getValueBefore()) {
+            if (!$arg?->value instanceof String_ || $arg->value->value !== $config->getValueBefore()) {
                 continue;
             }
 
@@ -67,6 +64,35 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
         }
 
         return $node;
+    }
+
+    private function findArgAtPosition(FuncCall $funcCall, int $position): ?Arg
+    {
+        $args = $funcCall->getArgs();
+
+        if (isset($args[$position]) && $args[$position]->name === null) {
+            return $args[$position];
+        }
+
+        $reflection = $this->reflectionResolver->resolveFunctionLikeReflectionFromCall($funcCall);
+
+        if (!$reflection instanceof FunctionReflection) {
+            return null;
+        }
+
+        $parameter = ParametersAcceptorSelector::combineAcceptors($reflection->getVariants())->getParameters()[$position] ?? null;
+
+        if ($parameter === null) {
+            return null;
+        }
+
+        foreach ($args as $arg) {
+            if ($arg->name?->toString() === $parameter->getName()) {
+                return $arg;
+            }
+        }
+
+        return null;
     }
 
     /**
