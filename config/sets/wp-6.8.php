@@ -1,15 +1,15 @@
 <?php
 
-use Rector\Arguments\Rector\FuncCall\FunctionArgumentDefaultValueReplacerRector;
-use Rector\Arguments\ValueObject\ReplaceFuncCallArgumentDefaultValue;
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
-    $rectorConfig->ruleWithConfiguration(FunctionArgumentDefaultValueReplacerRector::class, [
-        new ReplaceFuncCallArgumentDefaultValue('add_action', 0, 'setted_transient', 'set_transient'),
-        new ReplaceFuncCallArgumentDefaultValue('add_action', 0, 'setted_site_transient', 'set_site_transient'),
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_action', 0, 'setted_transient', 'set_transient'),
+        new FunctionArgumentValueReplacement('add_action', 0, 'setted_site_transient', 'set_site_transient'),
     ]);
 
     /*

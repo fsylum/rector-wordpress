@@ -1,0 +1,12 @@
+<?php
+
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
+use Rector\Config\RectorConfig;
+
+return static function (RectorConfig $rectorConfig): void {
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_filter', 0, 'whitelist_options', 'allowed_options'),
+        new FunctionArgumentValueReplacement('add_settings_field', 3, 'misc', 'general'),
+    ]);
+};

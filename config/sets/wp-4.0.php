@@ -2,8 +2,8 @@
 
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
-use Rector\Arguments\Rector\FuncCall\FunctionArgumentDefaultValueReplacerRector;
-use Rector\Arguments\ValueObject\ReplaceFuncCallArgumentDefaultValue;
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
@@ -13,8 +13,8 @@ use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
-    $rectorConfig->ruleWithConfiguration(FunctionArgumentDefaultValueReplacerRector::class, [
-        new ReplaceFuncCallArgumentDefaultValue('define', 0, 'FORCE_SSL_LOGIN', 'FORCE_SSL_ADMIN'),
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('define', 0, 'FORCE_SSL_LOGIN', 'FORCE_SSL_ADMIN'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [

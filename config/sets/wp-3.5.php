@@ -5,8 +5,8 @@ use Fsylum\RectorWordPress\Rules\MethodCall\ParameterAdderRector as MethodParame
 use Fsylum\RectorWordPress\Rules\MethodCall\ReturnFirstArgumentRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\ValueObject\MethodParameterAdder;
-use Rector\Arguments\Rector\FuncCall\FunctionArgumentDefaultValueReplacerRector;
-use Rector\Arguments\ValueObject\ReplaceFuncCallArgumentDefaultValue;
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -18,11 +18,11 @@ use Rector\Renaming\ValueObject\MethodCallRename;
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
-    $rectorConfig->ruleWithConfiguration(FunctionArgumentDefaultValueReplacerRector::class, [
-        new ReplaceFuncCallArgumentDefaultValue('add_settings_field', 3, 'privacy', 'reading'),
-        new ReplaceFuncCallArgumentDefaultValue('add_settings_section', 3, 'privacy', 'reading'),
-        new ReplaceFuncCallArgumentDefaultValue('register_setting', 0, 'privacy', 'reading'),
-        new ReplaceFuncCallArgumentDefaultValue('unregister_setting', 0, 'privacy', 'reading'),
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_settings_field', 3, 'privacy', 'reading'),
+        new FunctionArgumentValueReplacement('add_settings_section', 3, 'privacy', 'reading'),
+        new FunctionArgumentValueReplacement('register_setting', 0, 'privacy', 'reading'),
+        new FunctionArgumentValueReplacement('unregister_setting', 0, 'privacy', 'reading'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(FuncParameterAdderRector::class, [
