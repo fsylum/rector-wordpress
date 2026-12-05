@@ -583,6 +583,18 @@ block_core_navigation_submenu_render_submenu_icon();
 block_core_navigation_link_render_submenu_icon();
 block_core_navigation_block_contains_core_navigation(['foo']);
 
+// 7.1
+$noncharacters = _wp_has_noncharacters_fallback('foo');
+delete_users_add_js();
+
+class My_Open_Elements extends WP_HTML_Open_Elements
+{
+    public function in_select(): bool
+    {
+        return $this->has_element_in_select_scope('option');
+    }
+}
+
 ?>
 -----
 <?php
@@ -1106,5 +1118,16 @@ wp_slash('foo');
 block_core_shared_navigation_render_submenu_icon();
 block_core_shared_navigation_render_submenu_icon();
 block_core_navigation_block_tree_has_block_type(['foo'], 'core/navigation');
+
+// 7.1
+$noncharacters = wp_has_noncharacters('foo');
+
+class My_Open_Elements extends WP_HTML_Open_Elements
+{
+    public function in_select(): bool
+    {
+        return __return_false('option');
+    }
+}
 
 ?>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Fsylum\RectorWordPress\Tests\Rector\Sets\Level\UpToWp68;
+namespace Fsylum\RectorWordPress\Tests\Rector\Sets\Level\UpToWp71;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Rector\Testing\PHPUnit\AbstractRectorTestCase;
@@ -8,7 +8,7 @@ use Rector\Testing\PHPUnit\AbstractRectorTestCase;
 /**
  * @internal
  */
-final class UpToWp68Test extends AbstractRectorTestCase
+final class UpToWp71Test extends AbstractRectorTestCase
 {
     #[DataProvider('provideCases')]
     public function test(string $filePath): void
@@ -23,6 +23,6 @@ final class UpToWp68Test extends AbstractRectorTestCase
 
     public function provideConfigFilePath(): string
     {
-        return __DIR__ . '/../../../../../config/sets/level/up-to-wp-6.8.php';
+        return __DIR__ . '/../../../../../config/sets/level/up-to-wp-7.1.php';
     }
 }
