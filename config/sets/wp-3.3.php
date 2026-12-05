@@ -3,6 +3,7 @@
 use Fsylum\RectorWordPress\Rules\Deprecated\Functions\TheEditorRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterPrependerRector;
+use Fsylum\RectorWordPress\Rules\FuncCall\RenameFunctionToEchoRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
 use Rector\Config\RectorConfig;
@@ -15,7 +16,6 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
-        new FunctionParameterAdder('start_post_rel_link', 3, true),
         new FunctionParameterAdder('type_url_form_audio', 0, 'audio'),
         new FunctionParameterAdder('type_url_form_file', 0, 'file'),
         new FunctionParameterAdder('type_url_form_image', 0, 'image'),
@@ -42,11 +42,16 @@ return static function (RectorConfig $rectorConfig): void {
         'media_upload_file'   => 'wp_media_upload_handler',
         'media_upload_image'  => 'wp_media_upload_handler',
         'media_upload_video'  => 'wp_media_upload_handler',
-        'start_post_rel_link' => 'get_boundary_post_rel_link',
         'type_url_form_audio' => 'wp_media_insert_url_form',
         'type_url_form_file'  => 'wp_media_insert_url_form',
         'type_url_form_image' => 'wp_media_insert_url_form',
         'type_url_form_video' => 'wp_media_insert_url_form',
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(RenameFunctionToEchoRector::class, [
+        'index_rel_link'       => 'get_index_rel_link',
+        'parent_post_rel_link' => 'get_parent_post_rel_link',
+        'start_post_rel_link'  => 'get_boundary_post_rel_link',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
@@ -72,8 +77,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_index_rel_link
      * - get_parent_post_rel_link
      * - get_user_metavalues
-     * - index_rel_link
-     * - parent_post_rel_link
      * - sanitize_user_object
      * - screen_layout
      * - screen_meta

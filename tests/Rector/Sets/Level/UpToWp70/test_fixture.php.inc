@@ -150,6 +150,9 @@ wp_timezone_supported();
 
 // 3.3
 start_post_rel_link('foo', 'bar', 'baz');
+start_post_rel_link();
+index_rel_link();
+parent_post_rel_link('%title');
 type_url_form_audio();
 type_url_form_file();
 type_url_form_image();
@@ -574,7 +577,10 @@ wp_dashboard_quick_press();
 __return_true();
 
 // 3.3
-get_boundary_post_rel_link('foo', 'bar', 'baz', true);
+echo get_boundary_post_rel_link('foo', 'bar', 'baz');
+echo get_boundary_post_rel_link();
+echo get_index_rel_link();
+echo get_parent_post_rel_link('%title');
 wp_media_insert_url_form('audio');
 wp_media_insert_url_form('file');
 wp_media_insert_url_form('image');
