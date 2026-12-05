@@ -18,5 +18,11 @@ return static function (RectorConfig $rectorConfig): void {
             ['before' => '<br />', 'after' => '<br />', 'nextpagelink' => 'next page', 'previouspagelink' => 'previous page'],
             ['more_file']
         ),
+        new FunctionArgumentsToArray(
+            'add_custom_image_header',
+            'add_theme_support',
+            ['wp-head-callback', 'admin-head-callback', 'admin-preview-callback'],
+            leadingArguments: ['custom-header']
+        ),
     ]);
 };

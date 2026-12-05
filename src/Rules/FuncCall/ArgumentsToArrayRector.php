@@ -51,7 +51,10 @@ final class ArgumentsToArrayRector extends AbstractRector implements Configurabl
             }
 
             $node->name = new Name($config->getNewFunction());
-            $node->args = [new Arg($this->buildArray($values, $config))];
+            $node->args = [
+                ...$this->nodeFactory->createArgs($config->getLeadingArguments()),
+                new Arg($this->buildArray($values, $config)),
+            ];
 
             return $node;
         }
