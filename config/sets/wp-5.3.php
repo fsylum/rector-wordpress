@@ -36,6 +36,7 @@ return static function (RectorConfig $rectorConfig): void {
      * FILES
      * - wp-admin/custom-background.php
      * - wp-admin/custom-header.php
+     * - wp-includes/class-json.php
      * - wp-includes/class-oembed.php
      * - wp-includes/date.php
      * - wp-includes/spl-autoload-compat.php
