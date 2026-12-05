@@ -1,9 +1,17 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\FuncCall\HookCallbackReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\HookCallbackReplacement;
+use Fsylum\RectorWordPress\ValueObject\HookType;
 use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
+
+    $rectorConfig->ruleWithConfiguration(HookCallbackReplacerRector::class, [
+        new HookCallbackReplacement('wp_head', 'noindex', HookType::Filter, 'wp_robots', 'wp_robots_noindex'),
+        new HookCallbackReplacement('wp_head', 'wp_no_robots', HookType::Filter, 'wp_robots', 'wp_robots_no_robots'),
+    ]);
 
     /*
      * TODO: these are not handled currently
@@ -12,8 +20,8 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_get_default_privacy_policy_content
      *
      * FUNCTIONS
-     * - noindex
-     * - wp_no_robots
+     * - noindex (called directly)
+     * - wp_no_robots (called directly)
      * - wp_sensitive_page_meta
      *
      * METHODS

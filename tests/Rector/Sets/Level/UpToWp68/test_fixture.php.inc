@@ -460,6 +460,11 @@ class My_Meta_Fields extends WP_REST_Post_Meta_Fields
     }
 }
 
+// 5.7
+add_action('wp_head', 'noindex', 1);
+remove_action('wp_head', 'wp_no_robots');
+add_action('wp_head', 'wp_sensitive_page_meta');
+
 // 5.8
 $foo = ['foo'];
 $bar = ['bar'];
@@ -948,6 +953,11 @@ class My_Meta_Fields extends WP_REST_Post_Meta_Fields
         return rest_default_additional_properties_to_false($schema);
     }
 }
+
+// 5.7
+add_filter('wp_robots', 'wp_robots_noindex');
+remove_filter('wp_robots', 'wp_robots_no_robots');
+add_action('wp_head', 'wp_sensitive_page_meta');
 
 // 5.8
 $foo = ['foo'];
