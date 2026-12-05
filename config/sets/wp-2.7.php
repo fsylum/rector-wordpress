@@ -31,9 +31,6 @@ return static function (RectorConfig $rectorConfig): void {
      * ARGUMENTS
      * - load_plugin_textdomain:2
      *
-     * FUNCTIONS
-     * - get_commentdata
-     *
      * METHODS
      * - WP_Filesystem_Base::find_base_dir
      * - WP_Filesystem_Base::get_base_dir
