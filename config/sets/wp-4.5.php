@@ -1,5 +1,6 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\Deprecated\Functions\GetTermsRector;
 use Fsylum\RectorWordPress\Rules\MethodCall\ReturnFirstArgumentRector;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
@@ -35,8 +36,13 @@ return static function (RectorConfig $rectorConfig): void {
         'lazyload_term_meta'    => 'WP_Query',
     ]);
 
+    $rectorConfig->rule(GetTermsRector::class);
+
     /*
      * TODO: these are not handled currently
+     *
+     * ARGUMENTS
+     * - get_terms:1 (taxonomy as first argument, with variable or query string arguments)
      *
      * FILES
      * - wp-includes/embed-template.php
@@ -44,7 +50,6 @@ return static function (RectorConfig $rectorConfig): void {
      * FUNCTIONS
      * - add_object_page
      * - add_utility_page
-     * - get_terms
      * - popuplinks
      *
      * METHODS
