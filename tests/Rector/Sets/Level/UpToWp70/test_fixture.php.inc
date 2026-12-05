@@ -483,6 +483,7 @@ $foo = WP_Theme_JSON_Resolver::get_fields_to_translate();
 
 // 6.0
 $test = image_attachment_fields_to_save(['foo'], ['bar']);
+$filtered = _filter_query_attachment_filenames($clauses);
 wp_add_iframed_editor_assets_html();
 
 // 6.1
@@ -989,6 +990,7 @@ $foo = \__return_empty_array();
 
 // 6.0
 $test = ['foo'];
+$filtered = $clauses;
 
 // 6.1
 $foo = __return_false();

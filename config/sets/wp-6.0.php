@@ -12,6 +12,7 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
 
     $rectorConfig->ruleWithConfiguration(ReturnFirstArgumentRector::class, [
+        '_filter_query_attachment_filenames',
         'image_attachment_fields_to_save',
     ]);
 
@@ -19,7 +20,11 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * FUNCTIONS
+     * - _filter_query_attachment_filenames (as a posts_clauses callback)
      * - the_meta
+     * - wp_skip_border_serialization
+     * - wp_skip_dimensions_serialization
+     * - wp_skip_spacing_serialization
      *
      * METHODS
      * - WP_Theme_JSON::should_override_preset
