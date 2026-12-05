@@ -1,16 +1,25 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
+    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('bloginfo', 0, 'home', 'url'),
+        new FunctionArgumentValueReplacement('bloginfo', 0, 'siteurl', 'url'),
+        new FunctionArgumentValueReplacement('get_bloginfo', 0, 'home', 'url'),
+        new FunctionArgumentValueReplacement('get_bloginfo', 0, 'siteurl', 'url'),
+    ]);
+
     /*
      * TODO: these are not handled currently
      *
      * ARGUMENTS
-     * - bloginfo:1
-     * - get_bloginfo:1
+     * - bloginfo:1 ('text_direction')
+     * - get_bloginfo:1 ('text_direction')
      *
      * FUNCTIONS
      * - comments_rss
