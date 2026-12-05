@@ -11,9 +11,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
-        'wp_get_global_styles_custom_css'     => 'wp_get_global_stylesheet',
-        'wp_enqueue_global_styles_custom_css' => 'wp_enqueue_global_styles',
-        'current_user_can_for_blog'           => 'current_user_can_for_site',
+        'current_user_can_for_blog' => 'current_user_can_for_site',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallRector::class, [
@@ -34,8 +32,10 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * FUNCTIONS
-     * - wp_simplepie_autoload
      * - wp_create_block_style_variation_instance_name
+     * - wp_enqueue_global_styles_custom_css
+     * - wp_get_global_styles_custom_css
+     * - wp_simplepie_autoload
      * - wp_targeted_link_rel
      * - wp_targeted_link_rel_callback
      *

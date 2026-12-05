@@ -1079,8 +1079,8 @@ remove_filter('render_block_data', 'wp_render_elements_support_styles');
 add_filter('render_block_data', 'wp_render_elements_support_styles');
 
 // 6.7
-wp_get_global_stylesheet();
-wp_enqueue_global_styles();
+wp_get_global_styles_custom_css();
+wp_enqueue_global_styles_custom_css();
 
 if (current_user_can_for_site(1, 'edit_posts')) {
     echo 'foo';

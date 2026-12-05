@@ -19,8 +19,8 @@ wp_remove_targeted_link_rel_filters();
 -----
 <?php
 
-wp_get_global_stylesheet();
-wp_enqueue_global_styles();
+wp_get_global_styles_custom_css();
+wp_enqueue_global_styles_custom_css();
 
 if (current_user_can_for_site(1, 'edit_posts')) {
     echo 'foo';
