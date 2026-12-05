@@ -548,6 +548,8 @@ $changes = inject_ignored_hooked_blocks_metadata_attributes($changes, $request);
 // 6.6
 $foo = wp_interactivity_process_directives_of_interactive_blocks($bar);
 $foo = wp_render_elements_support($bar);
+remove_filter('pre_render_block', 'wp_render_elements_support_styles');
+add_filter('pre_render_block', 'wp_render_elements_support_styles', 10, 2);
 
 // 6.7
 wp_get_global_styles_custom_css();
@@ -1073,6 +1075,8 @@ $changes = inject_ignored_hooked_blocks_metadata_attributes($changes);
 // 6.6
 $foo = $bar;
 $foo = $bar;
+remove_filter('render_block_data', 'wp_render_elements_support_styles');
+add_filter('render_block_data', 'wp_render_elements_support_styles');
 
 // 6.7
 wp_get_global_stylesheet();
