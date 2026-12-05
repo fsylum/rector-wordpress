@@ -1,6 +1,6 @@
 <?php
 
-namespace Fsylum\RectorWordPress\Tests\Rector\Rules\Deprecated\Functions\GetTermsRector;
+namespace Fsylum\RectorWordPress\Tests\Rector\Rules\FuncCall\TaxonomyArgumentToArgsRector;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Rector\Testing\PHPUnit\AbstractRectorTestCase;
@@ -8,7 +8,7 @@ use Rector\Testing\PHPUnit\AbstractRectorTestCase;
 /**
  * @internal
  */
-final class GetTermsRectorTest extends AbstractRectorTestCase
+final class TaxonomyArgumentToArgsRectorTest extends AbstractRectorTestCase
 {
     #[DataProvider('provideCases')]
     public function test(string $filePath): void

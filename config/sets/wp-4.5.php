@@ -1,7 +1,7 @@
 <?php
 
-use Fsylum\RectorWordPress\Rules\Deprecated\Functions\GetTermsRector;
 use Fsylum\RectorWordPress\Rules\MethodCall\ReturnFirstArgumentRector;
+use Fsylum\RectorWordPress\Rules\FuncCall\TaxonomyArgumentToArgsRector;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -36,7 +36,9 @@ return static function (RectorConfig $rectorConfig): void {
         'lazyload_term_meta'    => 'WP_Query',
     ]);
 
-    $rectorConfig->rule(GetTermsRector::class);
+    $rectorConfig->ruleWithConfiguration(TaxonomyArgumentToArgsRector::class, [
+        'get_terms',
+    ]);
 
     /*
      * TODO: these are not handled currently

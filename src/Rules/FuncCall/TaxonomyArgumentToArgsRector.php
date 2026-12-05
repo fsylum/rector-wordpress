@@ -1,6 +1,6 @@
 <?php
 
-namespace Fsylum\RectorWordPress\Rules\Deprecated\Functions;
+namespace Fsylum\RectorWordPress\Rules\FuncCall;
 
 use PhpParser\Node;
 use PhpParser\Node\Arg;
@@ -9,12 +9,19 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Scalar\String_;
+use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
-use Symplify\RuleDocGenerator\ValueObject\CodeSample\CodeSample;
+use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
 use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
+use Webmozart\Assert\Assert;
 
-final class GetTermsRector extends AbstractRector
+final class TaxonomyArgumentToArgsRector extends AbstractRector implements ConfigurableRectorInterface
 {
+    /**
+     * @var array<string>
+     */
+    private array $configuration = [];
+
     public function getNodeTypes(): array
     {
         return [FuncCall::class];
@@ -25,7 +32,7 @@ final class GetTermsRector extends AbstractRector
      */
     public function refactor(Node $node): ?Node
     {
-        if (!$this->isName($node, 'get_terms') || $node->isFirstClassCallable()) {
+        if (!$this->isNames($node, $this->configuration) || $node->isFirstClassCallable()) {
             return null;
         }
 
@@ -55,14 +62,26 @@ final class GetTermsRector extends AbstractRector
         return $node;
     }
 
+    /**
+     * @param array<mixed> $configuration
+     */
+    public function configure(array $configuration): void
+    {
+        Assert::allString($configuration);
+
+        /** @var array<string> $configuration */
+        $this->configuration = $configuration;
+    }
+
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Move the taxonomy passed as the first argument of get_terms() into its arguments array',
+            'Move the taxonomy passed as the first argument into the arguments array, for functions such as get_terms()',
             [
-                new CodeSample(
+                new ConfiguredCodeSample(
                     "get_terms('category', ['hide_empty' => false]);",
-                    "get_terms(['taxonomy' => 'category', 'hide_empty' => false]);"
+                    "get_terms(['taxonomy' => 'category', 'hide_empty' => false]);",
+                    ['get_terms']
                 ),
             ]
         );
