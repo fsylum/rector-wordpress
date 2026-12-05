@@ -2,16 +2,12 @@
 
 namespace Fsylum\RectorWordPress\Rules\FuncCall;
 
+use Fsylum\RectorWordPress\NodeManipulator\ArgumentValueReplacer;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use PhpParser\Node;
-use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\FuncCall;
-use PhpParser\Node\Scalar\String_;
-use PHPStan\Reflection\FunctionReflection;
-use PHPStan\Reflection\ParametersAcceptorSelector;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
-use Rector\Reflection\ReflectionResolver;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
 use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 use Webmozart\Assert\Assert;
@@ -26,7 +22,7 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
      */
     private array $configuration = [];
 
-    public function __construct(private readonly ReflectionResolver $reflectionResolver) {}
+    public function __construct(private readonly ArgumentValueReplacer $argumentValueReplacer) {}
 
     public function getNodeTypes(): array
     {
@@ -49,14 +45,9 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
                 continue;
             }
 
-            $arg = $this->findArgAtPosition($node, $config->getPosition());
-
-            if (!$arg?->value instanceof String_ || $arg->value->value !== $config->getValueBefore()) {
-                continue;
+            if ($this->argumentValueReplacer->replace($node, $config->getPosition(), $config->getValueBefore(), $config->getValueAfter())) {
+                $hasChanged = true;
             }
-
-            $arg->value = new String_($config->getValueAfter());
-            $hasChanged = true;
         }
 
         if (!$hasChanged) {
@@ -64,35 +55,6 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
         }
 
         return $node;
-    }
-
-    private function findArgAtPosition(FuncCall $funcCall, int $position): ?Arg
-    {
-        $args = $funcCall->getArgs();
-
-        if (isset($args[$position]) && $args[$position]->name === null) {
-            return $args[$position];
-        }
-
-        $reflection = $this->reflectionResolver->resolveFunctionLikeReflectionFromCall($funcCall);
-
-        if (!$reflection instanceof FunctionReflection) {
-            return null;
-        }
-
-        $parameter = ParametersAcceptorSelector::combineAcceptors($reflection->getVariants())->getParameters()[$position] ?? null;
-
-        if ($parameter === null) {
-            return null;
-        }
-
-        foreach ($args as $arg) {
-            if ($arg->name?->toString() === $parameter->getName()) {
-                return $arg;
-            }
-        }
-
-        return null;
     }
 
     /**
@@ -110,12 +72,17 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Replace a string argument value at the given position of the function call',
+            'Replace a string argument value at the given position of the function call. A value of "{name}" matches any whole number and is substituted into the new value.',
             [
                 new ConfiguredCodeSample(
                     "add_filter('whitelist_options', 'foo');",
                     "add_filter('allowed_options', 'foo');",
                     [new FunctionArgumentValueReplacement('add_filter', 0, 'whitelist_options', 'allowed_options')]
+                ),
+                new ConfiguredCodeSample(
+                    'current_user_can(8);',
+                    "current_user_can('level_8');",
+                    [new FunctionArgumentValueReplacement('current_user_can', 0, '{level}', 'level_{level}')]
                 ),
             ]
         );

@@ -16,6 +16,13 @@ htmlspecialchars('foo', encoding: 'latin1');
 htmlspecialchars(encoding: 'latin1', string: 'foo');
 htmlspecialchars('foo', double_encode: false);
 
+current_user_can(8);
+current_user_can('10');
+current_user_can('edit_posts');
+current_user_can($level);
+current_user_can(-1);
+current_user_can(1.5);
+
 ?>
 -----
 <?php
@@ -35,5 +42,12 @@ add_filter($other = 'whitelist_options', 'foo');
 htmlspecialchars('foo', encoding: 'UTF-8');
 htmlspecialchars(encoding: 'UTF-8', string: 'foo');
 htmlspecialchars('foo', double_encode: false);
+
+current_user_can('level_8');
+current_user_can('level_10');
+current_user_can('edit_posts');
+current_user_can($level);
+current_user_can(-1);
+current_user_can(1.5);
 
 ?>
