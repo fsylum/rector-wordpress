@@ -1,7 +1,9 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentsToArrayRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ReturnFirstArgumentRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionArgumentsToArray;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
@@ -20,6 +22,26 @@ return static function (RectorConfig $rectorConfig): void {
         new RemoveFuncCallArg('get_autotoggle', 0),
         new RemoveFuncCallArg('wp_get_post_cats', 0),
         new RemoveFuncCallArg('wp_set_post_cats', 0),
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(ArgumentsToArrayRector::class, [
+        new FunctionArgumentsToArray(
+            'get_archives',
+            'wp_get_archives',
+            ['type', 'limit', 'format', 'before', 'after', 'show_post_count']
+        ),
+        new FunctionArgumentsToArray(
+            'link_pages',
+            'wp_link_pages',
+            ['before', 'after', 'next_or_number', 'nextpagelink', 'previouspagelink', 'pagelink', 'more_file'],
+            ['before' => '<br />', 'after' => '<br />', 'nextpagelink' => 'next page', 'previouspagelink' => 'previous page'],
+            ['more_file']
+        ),
+        new FunctionArgumentsToArray(
+            'list_authors',
+            'wp_list_authors',
+            ['optioncount', 'exclude_admin', 'show_fullname', 'hide_empty', 'feed', 'feed_image']
+        ),
     ]);
 
     $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
@@ -61,7 +83,6 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * FUNCTIONS
      * - dropdown_cats
-     * - get_archives
      * - get_author_link
      * - get_linkcatname
      * - get_linkobjects
@@ -72,8 +93,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_links_withrating
      * - get_linksbyname
      * - get_linksbyname_withrating
-     * - link_pages
-     * - list_authors
      * - list_cats
      * - wp_get_links
      * - wp_get_linksbyname
