@@ -32,7 +32,7 @@ if (__return_false()) {
 
 $query = new WP_Query();
 
-if (\__return_false()) {
+if (__return_false()) {
     echo 'bar';
 }
 

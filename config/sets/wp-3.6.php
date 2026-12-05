@@ -1,4 +1,4 @@
-<?php
+ <?php
 
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -25,10 +25,14 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ARGUMENTS
+     * - wp_list_post_revisions:2 (array of arguments)
+     *
      * FUNCTIONS
      * - get_user_id_from_string
      *
-     * - wpdb::_weak_escape
-     * - wpdb::escape
+     * METHODS
+     * - wpdb::_weak_escape (untyped global $wpdb)
+     * - wpdb::escape (untyped global $wpdb)
      */
 };

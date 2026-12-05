@@ -638,8 +638,8 @@ $baz = ['baz'];
 // 3.6
 size_format(1);
 $wpdb = new wpdb;
-\esc_sql('foo');
-\esc_sql('bar');
+esc_sql('foo');
+esc_sql('bar');
 
 // 3.7
 foo();
@@ -691,7 +691,7 @@ $foo = __return_empty_string();
 $bar = wp_get_current_user();
 $foo = __return_false();
 $query = new WP_Query();
-$foo = \__return_false();
+$foo = __return_false();
 $foo = 'foo';
 $bar = 'bar';
 
@@ -792,8 +792,8 @@ $bar = \get_stylesheet_directory();
 $class1 = new Custom_Image_Header;
 $class2 = new WP_Site_Icon;
 
-\wp_copy_parent_attachment_properties('foo', 1, 'custom-header');
-\wp_copy_parent_attachment_properties('foo', 1, 'site-icon');
+wp_copy_parent_attachment_properties('foo', 1, 'custom-header');
+wp_copy_parent_attachment_properties('foo', 1, 'site-icon');
 
 // 6.6
 $foo = $bar;

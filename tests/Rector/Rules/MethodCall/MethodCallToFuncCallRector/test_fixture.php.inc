@@ -14,7 +14,7 @@ $wpdb->prepare('foo');
 $wpdb = new wpdb;
 $other = new WP_Query;
 
-\esc_sql('foo');
+esc_sql('foo');
 $other->escape('foo');
 $wpdb->prepare('foo');
 

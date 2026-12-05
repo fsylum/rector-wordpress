@@ -16,7 +16,7 @@ size_format(1);
 
 $wpdb = new wpdb;
 
-\esc_sql('foo');
-\esc_sql('bar');
+esc_sql('foo');
+esc_sql('bar');
 
 ?>

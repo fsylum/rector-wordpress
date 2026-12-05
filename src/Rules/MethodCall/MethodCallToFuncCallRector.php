@@ -6,7 +6,7 @@ use Fsylum\RectorWordPress\ValueObject\MethodCallToFuncCall;
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
-use PhpParser\Node\Name\FullyQualified;
+use PhpParser\Node\Name;
 use PHPStan\Type\ObjectType;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
@@ -47,7 +47,7 @@ final class MethodCallToFuncCallRector extends AbstractRector implements Configu
                 continue;
             }
 
-            return new FuncCall(new FullyQualified($config->getFunctionName()), $node->getArgs());
+            return new FuncCall(new Name($config->getFunctionName()), $node->getArgs());
         }
 
         return null;
