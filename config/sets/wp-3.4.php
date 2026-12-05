@@ -24,16 +24,16 @@ return static function (RectorConfig $rectorConfig): void {
         ),
     ]);
 
-    $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
-        new FunctionParameterAdder('remove_custom_background', 0, 'custom-background'),
-        new FunctionParameterAdder('remove_custom_image_header', 0, 'custom-header'),
-        new FunctionParameterAdder('wp_explain_nonce', 0, 'Are you sure you want to do this?'),
-    ]);
-
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
         new RemoveFuncCallArg('debug_fopen', 0),
         new RemoveFuncCallArg('debug_fopen', 1),
         new RemoveFuncCallArg('wp_explain_nonce', 0),
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
+        new FunctionParameterAdder('remove_custom_background', 0, 'custom-background'),
+        new FunctionParameterAdder('remove_custom_image_header', 0, 'custom-header'),
+        new FunctionParameterAdder('wp_explain_nonce', 0, 'Are you sure you want to do this?'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
