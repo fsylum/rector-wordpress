@@ -5,18 +5,18 @@
     "type": "rector-extension",
     "require": {
         "php": ">=8.2",
-        "php-stubs/wordpress-stubs": "^6.0 || ^7.0",
-        "rector/rector": "^2.0",
-        "webmozart/assert": "^1.11"
+        "php-stubs/wordpress-stubs": "^7.1",
+        "rector/rector": "^2.6",
+        "webmozart/assert": "^1.11 || ^2.0"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.41",
-        "laravel/pint": "^1.25",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.1",
-        "phpstan/phpstan-strict-rules": "^2.0",
-        "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^10.5"
+        "ergebnis/composer-normalize": "^2.59",
+        "laravel/pint": "^1.30.4",
+        "phpstan/extension-installer": "^1.4.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpstan/phpstan-webmozart-assert": "^2.0.1",
+        "phpunit/phpunit": "^11.5"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

@@ -5,7 +5,7 @@ This package is a [Rector](https://github.com/rectorphp/rector) extension develo
 ## Requirements
 
 - PHP 8.2 or higher
-- Rector 2.0 or higher
+- Rector 2.6 or higher
 
 ## Install
 
