@@ -8,6 +8,6 @@ comments_link('foo');
 <?php
 
 convert_chars('foo');
-comments_link();
+comments_link('foo');
 
 ?>

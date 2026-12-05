@@ -9,7 +9,6 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
         new RemoveFuncCallArg('convert_chars', 1),
-        new RemoveFuncCallArg('comments_link', 0),
     ]);
 
     /*

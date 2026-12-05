@@ -1,11 +1,11 @@
 <?php
 
-echo 'foo';
+comments_link('foo');
 
 ?>
 -----
 <?php
 
-echo 'foo';
+comments_link();
 
 ?>
