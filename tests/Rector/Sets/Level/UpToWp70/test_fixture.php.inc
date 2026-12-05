@@ -574,6 +574,8 @@ add_action( 'setted_site_transient', 'foo', 'bar', 10 );
 // 6.9
 seems_utf8('foo');
 wp_print_auto_sizes_contain_css_fix();
+remove_action('wp_head', 'wp_print_auto_sizes_contain_css_fix', 1);
+$utf8 = _wp_can_use_pcre_u(true);
 
 // 7.0
 addslashes_gpc('foo');
@@ -1094,7 +1096,9 @@ add_action( 'set_site_transient', 'foo', 'bar', 10 );
 
 // 6.9
 wp_is_valid_utf8('foo');
-wp_enqueue_img_auto_sizes_contain_css_fix();
+wp_print_auto_sizes_contain_css_fix();
+remove_action('wp_head', 'wp_print_auto_sizes_contain_css_fix', 1);
+$utf8 = _wp_can_use_pcre_u();
 
 // 7.0
 wp_slash('foo');
