@@ -1,7 +1,9 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterPrependerRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ReturnFirstArgumentRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
 use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
@@ -15,6 +17,11 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
+        new FunctionArgumentValueReplacement('add_action', 0, 'edit_category_form_fields', 'category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('add_action', 0, 'edit_category_form_pre', 'category_pre_edit_form'),
+        new FunctionArgumentValueReplacement('add_action', 0, 'edit_link_category_form_fields', 'link_category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('add_action', 0, 'edit_link_category_form_pre', 'link_category_pre_edit_form'),
+        new FunctionArgumentValueReplacement('add_filter', 0, 'signup_create_blog_meta', 'add_signup_meta'),
         new FunctionArgumentValueReplacement('add_settings_field', 3, 'misc', 'general'),
         new FunctionArgumentValueReplacement('add_settings_section', 3, 'misc', 'general'),
         new FunctionArgumentValueReplacement('register_setting', 0, 'misc', 'general'),
@@ -40,6 +47,12 @@ return static function (RectorConfig $rectorConfig): void {
         'wpmu_menu',
     ]);
 
+    $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
+        new FunctionParameterAdder('generate_random_password', 0, 8),
+        new FunctionParameterAdder('wp_shrink_dimensions', 2, 128),
+        new FunctionParameterAdder('wp_shrink_dimensions', 3, 96),
+    ]);
+
     $rectorConfig->ruleWithConfiguration(ParameterPrependerRector::class, [
         new FunctionParameterPrepender('get_user_details', 'login'),
     ]);
@@ -47,6 +60,7 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'activate_sitewide_plugin'     => '__return_false',
         'add_option_update_handler'    => 'register_setting',
+        'clean_url'                    => 'esc_url',
         'generate_random_password'     => 'wp_generate_password',
         'get_alloptions'               => 'wp_load_alloptions',
         'get_user_details'             => 'get_user_by',
@@ -68,13 +82,30 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ACTIONS
+     * - add_category_form_pre
+     * - add_link_category_form_pre
+     * - add_tag_form
+     * - add_tag_form_pre
+     * - edit_category_form
+     * - edit_link_category_form
+     * - edit_tag_form
+     * - edit_tag_form_fields
+     * - edit_tag_form_pre
+     *
      * ARGUMENTS
+     * - get_categories:1 ('type' => 'link')
      * - get_delete_post_link:2
      * - get_last_updated:1
+     * - wp_clear_scheduled_hook:2 (arguments not passed as an array)
+     * - wp_dropdown_categories:1 ('type' => 'link')
+     *
+     * FILES
+     * - wp-includes/class-snoopy.php
+     * - wp-includes/rss.php
      *
      * FUNCTIONS
      * - automatic_feed_links
-     * - clean_url
      * - delete_usermeta
      * - funky_javascript_callback
      * - funky_javascript_fix

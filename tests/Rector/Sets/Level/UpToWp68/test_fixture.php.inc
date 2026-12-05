@@ -116,6 +116,15 @@ remove_option_update_handler('foo', 'bar');
 set_current_user(1);
 validate_email('foo', false);
 wp_shrink_dimensions(32, 32);
+generate_random_password(10);
+wp_shrink_dimensions(1000, 800, 200);
+echo clean_url('http://example.com');
+add_action('edit_category_form_pre', 'cb');
+add_action('edit_link_category_form_pre', 'cb');
+add_action('edit_category_form_fields', 'cb');
+add_action('edit_link_category_form_fields', 'cb');
+add_filter('signup_create_blog_meta', 'cb');
+add_action('edit_tag_form', 'cb');
 $foo = mu_options('bar');
 
 // 3.1
@@ -505,7 +514,7 @@ update_user_status(1, 'foo', 2);
 get_user_by('login', 'foo');
 $foo = __return_false();
 register_setting('foo', 'bar');
-wp_generate_password();
+wp_generate_password(8);
 wp_load_alloptions();
 count_user_posts(1);
 is_main_site();
@@ -515,7 +524,16 @@ is_network_only_plugin('foo');
 unregister_setting('foo', 'bar');
 wp_set_current_user(1);
 is_email('foo');
-wp_constrain_dimensions(32, 32);
+wp_constrain_dimensions(32, 32, 128, 96);
+wp_generate_password(10);
+wp_constrain_dimensions(1000, 800, 200, 96);
+echo esc_url('http://example.com');
+add_action('category_pre_edit_form', 'cb');
+add_action('link_category_pre_edit_form', 'cb');
+add_action('category_edit_form_fields', 'cb');
+add_action('link_category_edit_form_fields', 'cb');
+add_filter('add_signup_meta', 'cb');
+add_action('edit_tag_form', 'cb');
 $foo = 'bar';
 
 // 3.1
