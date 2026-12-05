@@ -28,6 +28,7 @@ get_archives('postbypost', 10);
 link_pages('<p>', '</p>');
 list_authors(true, false);
 bloginfo('siteurl');
+echo comments_rss();
 
 // 2.3
 permalink_single_rss('foo');
@@ -430,6 +431,7 @@ wp_get_archives(['type' => 'postbypost', 'limit' => 10]);
 wp_link_pages(['before' => '<p>', 'after' => '</p>', 'nextpagelink' => 'next page', 'previouspagelink' => 'previous page']);
 wp_list_authors(['optioncount' => true, 'exclude_admin' => false]);
 bloginfo('url');
+echo esc_url(get_post_comments_feed_link());
 
 // 2.3
 the_permalink_rss();
