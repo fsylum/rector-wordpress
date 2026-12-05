@@ -23,9 +23,11 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ARGUMENTS
+     * - register_meta:3 (sanitize and auth callbacks instead of an arguments array)
+     *
      * FUNCTIONS
      * - post_form_autocomplete_off
-     * - register_meta
      * - wp_get_sites
      */
 };
