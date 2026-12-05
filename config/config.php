@@ -12,6 +12,8 @@ use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
 use Fsylum\RectorWordPress\ValueObject\FunctionRenameWithArguments;
 use Fsylum\RectorWordPress\ValueObject\MethodParameterAdder;
 use Rector\Config\RectorConfig;
+use Rector\Configuration\Option;
+use Rector\Configuration\Parameter\SimpleParameterProvider;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
 use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
@@ -20,7 +22,8 @@ use Rector\Renaming\ValueObject\MethodCallRename;
 return static function (RectorConfig $rectorConfig): void {
     // WordPress classes are not part of the analysed project, so without these stubs rules that match on a class
     // skip calls made through subclasses, such as $this->add_tab() in a WP_Customize_Image_Control child.
-    $rectorConfig->autoloadPaths([
+    // RectorConfig::autoloadPaths() replaces the list, which would drop paths the user's config set before its sets
+    SimpleParameterProvider::addParameter(Option::AUTOLOAD_PATHS, [
         InstalledVersions::getInstallPath('php-stubs/wordpress-stubs') . '/wordpress-stubs.php',
     ]);
 
