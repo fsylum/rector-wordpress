@@ -30,7 +30,7 @@ current_user_can(1.5);
 add_filter('allowed_options', 'foo');
 add_filter('other_filter', 'foo');
 add_settings_field('id', 'Title', 'cb', 'general');
-add_settings_field('id', 'Title', 'cb', page: 'misc');
+add_settings_field('id', 'Title', 'cb', page: 'general');
 add_settings_field('id', 'Title', 'cb', $page);
 add_filter(...);
 

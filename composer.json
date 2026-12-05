@@ -5,6 +5,7 @@
     "type": "rector-extension",
     "require": {
         "php": ">=8.2",
+        "php-stubs/wordpress-stubs": "^6.0 || ^7.0",
         "rector/rector": "^2.0",
         "webmozart/assert": "^1.11"
     },

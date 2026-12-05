@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Composer\InstalledVersions;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
 use Fsylum\RectorWordPress\Rules\MethodCall\ParameterAdderRector as MethodParameterAdderRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ParameterPrependerRector;
@@ -17,6 +18,12 @@ use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
 use Rector\Renaming\ValueObject\MethodCallRename;
 
 return static function (RectorConfig $rectorConfig): void {
+    // WordPress classes are not part of the analysed project, so without these stubs rules that match on a class
+    // skip calls made through subclasses, such as $this->add_tab() in a WP_Customize_Image_Control child.
+    $rectorConfig->autoloadPaths([
+        InstalledVersions::getInstallPath('php-stubs/wordpress-stubs') . '/wordpress-stubs.php',
+    ]);
+
     /*
      * A bit hackish solution to make sure these specific Rector rules are inserted into the
      * sets from the get-go.

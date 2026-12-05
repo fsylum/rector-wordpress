@@ -43,6 +43,22 @@ return static function (RectorConfig $rectorConfig): void {
 };
 ```
 
+## WordPress Stubs
+
+This package depends on [`php-stubs/wordpress-stubs`](https://github.com/php-stubs/wordpress-stubs) and loads them automatically, so Rector knows WordPress classes and functions. Without them, calls made through your own subclasses of WordPress classes, such as `$this->add_tab()` in a `WP_Customize_Image_Control` child, would be skipped.
+
+If your config sets its own autoload paths with `withAutoloadPaths()`, it replaces the stubs path, so add it to your list:
+
+```php
+use Rector\Config\RectorConfig;
+
+return RectorConfig::configure()
+    ->withAutoloadPaths([
+        __DIR__ . '/vendor/php-stubs/wordpress-stubs/wordpress-stubs.php',
+        // your own paths
+    ]);
+```
+
 ## Supported WordPress Versions
 
 This package provides upgrade rules for WordPress versions from 0.71 to 7.0, covering:
