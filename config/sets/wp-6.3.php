@@ -43,17 +43,31 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp-admin/media.php
      *
      * FUNCTIONS
+     * - _wp_tinycolor_bound_alpha
      * - block_core_navigation_get_classic_menu_fallback
      * - block_core_navigation_get_classic_menu_fallback_blocks
      * - block_core_navigation_get_most_recently_published_navigation
      * - block_core_navigation_maybe_use_classic_menu_fallback
      * - block_core_navigation_parse_blocks_from_menu_items
+     * - wp_get_duotone_filter_id
+     * - wp_get_duotone_filter_property
+     * - wp_get_duotone_filter_svg
      * - wp_get_global_styles_svg_filters
      * - wp_get_loading_attr_default
      * - wp_global_styles_render_svg_filters
      * - wp_queue_comments_for_comment_meta_lazyload
+     * - wp_register_duotone_support
+     * - wp_render_duotone_support
+     * - wp_tinycolor_bound01
+     * - wp_tinycolor_hsl_to_rgb
+     * - wp_tinycolor_hue_to_rgb
+     * - wp_tinycolor_rgb_to_rgb
+     * - wp_tinycolor_string_to_rgb
      *
      * METHODS
+     * - WP_Duotone::get_filter_css_property_value_from_preset
+     * - WP_Duotone::get_filter_id_from_preset
+     * - WP_Duotone::get_filter_svg_from_preset
      * - WP_Image_Editor_Imagick::set_imagick_time_limit
      * - WP_Scripts::print_inline_script
      */
