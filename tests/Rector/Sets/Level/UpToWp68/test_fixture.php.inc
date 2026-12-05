@@ -384,6 +384,30 @@ wp_rel_nofollow_callback(['foo', 'bar']);
 // 5.4
 wp_get_user_request_data(1);
 
+class My_Reader extends POMO_FileReader
+{
+    public function __construct($filename)
+    {
+        $this->POMO_FileReader($filename);
+    }
+}
+
+class My_Cached_Reader extends POMO_CachedIntFileReader
+{
+    public function __construct($filename)
+    {
+        parent::POMO_StringReader('');
+    }
+}
+
+class My_Entry extends Translation_Entry
+{
+    public function __construct($args = [])
+    {
+        parent::Translation_Entry($args);
+    }
+}
+
 // 5.5
 $foo = _wp_register_meta_args_whitelist(['foo'], ['bar']);
 $foo = add_option_whitelist(['foo'], 'bar');
@@ -810,6 +834,30 @@ wp_rel_callback(['foo', 'bar'], 'nofollow');
 
 // 5.4
 wp_get_user_request(1);
+
+class My_Reader extends POMO_FileReader
+{
+    public function __construct($filename)
+    {
+        parent::__construct($filename);
+    }
+}
+
+class My_Cached_Reader extends POMO_CachedIntFileReader
+{
+    public function __construct($filename)
+    {
+        POMO_StringReader::__construct('');
+    }
+}
+
+class My_Entry extends Translation_Entry
+{
+    public function __construct($args = [])
+    {
+        parent::__construct($args);
+    }
+}
 
 // 5.5
 $foo = _wp_register_meta_args_allowed_list(['foo'], ['bar']);

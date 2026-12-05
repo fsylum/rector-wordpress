@@ -24,6 +24,14 @@ class Not_A_Widget
     }
 }
 
+class My_Text_Widget extends WP_Widget_Text
+{
+    public function __construct()
+    {
+        $this->WP_Widget('my_text', 'My Text');
+    }
+}
+
 $widget = new WP_Widget('outside', 'Outside');
 $widget->WP_Widget('outside', 'Outside');
 
@@ -52,6 +60,14 @@ class Not_A_Widget
     public function __construct()
     {
         $this->WP_Widget('foo', 'bar');
+    }
+}
+
+class My_Text_Widget extends WP_Widget_Text
+{
+    public function __construct()
+    {
+        WP_Widget::__construct('my_text', 'My Text');
     }
 }
 

@@ -48,7 +48,9 @@ final class ParentConstructorCallRector extends AbstractRector implements Config
                 continue;
             }
 
-            return new StaticCall(new Name('parent'), new Identifier('__construct'), $node->args);
+            $constructorOwner = $classReflection->getParentClass()?->getName() === $class ? 'parent' : $class;
+
+            return new StaticCall(new Name($constructorOwner), new Identifier('__construct'), $node->args);
         }
 
         return null;
@@ -68,7 +70,7 @@ final class ParentConstructorCallRector extends AbstractRector implements Config
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Replace a call to the PHP 4 style constructor of a parent class with parent::__construct()',
+            'Replace a call to the PHP 4 style constructor of an ancestor class with a call to its __construct()',
             [
                 new ConfiguredCodeSample(
                     <<<'CODE_SAMPLE'
