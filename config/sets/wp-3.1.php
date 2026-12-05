@@ -27,7 +27,7 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * ARGUMENTS
-     * - register_uninstall_hook:2
+     * - WP_Query:1 ('caller_get_posts' => 'ignore_sticky_posts')
      * - wp_get_recent_posts:1
      *
      * CLASSES
