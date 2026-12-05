@@ -23,6 +23,7 @@ wp_set_post_cats(1, 2, ['foo', 'bar']);
 links_popup_script();
 get_link(1);
 get_settings('foo');
+tinymce_include();
 
 // 2.3
 permalink_single_rss('foo');
@@ -429,6 +430,7 @@ wp_get_post_categories(2);
 wp_set_post_categories(2, ['foo', 'bar']);
 get_bookmark(1);
 get_option('foo');
+wp_tiny_mce();
 
 // 2.3
 the_permalink_rss();

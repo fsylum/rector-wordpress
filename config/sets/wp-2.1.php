@@ -8,12 +8,15 @@ use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
+use Rector\Renaming\Rector\PropertyFetch\RenamePropertyRector;
+use Rector\Renaming\ValueObject\RenameProperty;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
         new RemoveFuncCallArg('get_the_author', 0),
+        new RemoveFuncCallArg('the_author_posts_link', 0),
         new RemoveFuncCallArg('get_autotoggle', 0),
         new RemoveFuncCallArg('wp_get_post_cats', 0),
         new RemoveFuncCallArg('wp_set_post_cats', 0),
@@ -30,8 +33,13 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'get_link'         => 'get_bookmark',
         'get_settings'     => 'get_option',
+        'tinymce_include'  => 'wp_tiny_mce',
         'wp_get_post_cats' => 'wp_get_post_categories',
         'wp_set_post_cats' => 'wp_set_post_categories',
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(RenamePropertyRector::class, [
+        new RenameProperty('WP_User', 'id', 'ID'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(ReturnFirstArgumentRector::class, [
@@ -43,7 +51,6 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * ARGUMENTS
      * - the_author:1
-     * - the_author_posts_link:1
      *
      * FILES
      * - wp-includes/registration-functions.php
@@ -68,7 +75,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - link_pages
      * - list_authors
      * - list_cats
-     * - tinymce_include
      * - wp_get_links
      * - wp_get_linksbyname
      * - wp_list_cats
