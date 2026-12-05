@@ -58,6 +58,9 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ARGUMENTS
+     * - get_adjacent_post:3 (' and ' separator in excluded terms)
+     *
      * FILTERS
      *  - contextual_help
      *  - contextual_help_list
@@ -75,7 +78,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - screen_layout
      * - screen_meta
      * - screen_options
-     * - the_editor - CUSTOM RULE
      * - wp_admin_bar_dashboard_view_site_menu
      * - wp_tiny_mce
      * - wpmu_admin_do_redirect

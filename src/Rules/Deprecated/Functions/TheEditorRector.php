@@ -31,12 +31,14 @@ final class TheEditorRector extends AbstractRector
             return null;
         }
 
-        $arrayItem = new ArrayItem($node->getArgs()[3]->value, new String_('media_buttons'));
-        $arguments = $this->nodeFactory->createArgs([
-            $node->getArgs()[0],
-            $node->getArgs()[1],
-            new Array_([$arrayItem]),
-        ]);
+        $args      = $node->getArgs();
+        $arguments = [$args[0], $args[1] ?? new String_('content')];
+
+        if (isset($args[3])) {
+            $arguments[] = new Array_([new ArrayItem($args[3]->value, new String_('media_buttons'))]);
+        }
+
+        $arguments = $this->nodeFactory->createArgs($arguments);
 
         return $this->nodeFactory->createFuncCall('wp_editor', $arguments);
     }
