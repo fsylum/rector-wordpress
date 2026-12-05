@@ -419,6 +419,34 @@ $action = "wp_blacklist_{$type}";
 add_action($action, 'cb');
 add_filter('whitelist_options', '__return_empty_array');
 
+$words = get_option('blacklist_keys');
+update_option('comment_whitelist', 1);
+add_option('blacklist_keys', '');
+delete_option('blacklist_keys');
+$key = 'comment_whitelist';
+$approved = get_option($key);
+
+class My_Search_Handler extends WP_REST_Post_Search_Handler
+{
+    public function route($post)
+    {
+        return $this->detect_rest_item_route($post);
+    }
+}
+
+class My_Overriding_Search_Handler extends WP_REST_Post_Search_Handler
+{
+    protected function detect_rest_item_route($post)
+    {
+        return '/custom';
+    }
+
+    public function route($post)
+    {
+        return $this->detect_rest_item_route($post);
+    }
+}
+
 // 5.6
 addslashes_strings_only('foo');
 
@@ -869,6 +897,34 @@ $type = 'check';
 $action = "wp_blacklist_{$type}";
 add_action($action, 'cb');
 add_filter('allowed_options', '__return_empty_array');
+
+$words = get_option('disallowed_keys');
+update_option('comment_previously_approved', 1);
+add_option('disallowed_keys', '');
+delete_option('blacklist_keys');
+$key = 'comment_whitelist';
+$approved = get_option($key);
+
+class My_Search_Handler extends WP_REST_Post_Search_Handler
+{
+    public function route($post)
+    {
+        return rest_get_route_for_post($post);
+    }
+}
+
+class My_Overriding_Search_Handler extends WP_REST_Post_Search_Handler
+{
+    protected function detect_rest_item_route($post)
+    {
+        return '/custom';
+    }
+
+    public function route($post)
+    {
+        return $this->detect_rest_item_route($post);
+    }
+}
 
 // 5.6
 wp_slash('foo');
