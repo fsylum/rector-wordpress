@@ -36,6 +36,10 @@ final class RenameFunctionWithArgumentsRector extends AbstractRector implements 
                 continue;
             }
 
+            if (!$this->hasArgumentCount($node, $config->getArgumentCount())) {
+                continue;
+            }
+
             $node->name = new Name($config->getNewFunction());
 
             foreach ($config->getArguments() as $value) {
@@ -47,6 +51,25 @@ final class RenameFunctionWithArgumentsRector extends AbstractRector implements 
         }
 
         return null;
+    }
+
+    private function hasArgumentCount(FuncCall $funcCall, ?int $argumentCount): bool
+    {
+        if ($argumentCount === null) {
+            return true;
+        }
+
+        if ($funcCall->isFirstClassCallable()) {
+            return false;
+        }
+
+        foreach ($funcCall->getArgs() as $arg) {
+            if ($arg->unpack) {
+                return false;
+            }
+        }
+
+        return count($funcCall->getArgs()) === $argumentCount;
     }
 
     /**
@@ -64,7 +87,7 @@ final class RenameFunctionWithArgumentsRector extends AbstractRector implements 
     public function getRuleDefinition(): RuleDefinition
     {
         return new RuleDefinition(
-            'Rename a function call and append additional arguments to it',
+            'Rename a function call and append additional arguments to it, optionally only when it has a given number of arguments',
             [
                 new ConfiguredCodeSample(
                     'block_core_navigation_block_contains_core_navigation($block);',
@@ -74,6 +97,11 @@ final class RenameFunctionWithArgumentsRector extends AbstractRector implements 
                         'block_core_navigation_block_tree_has_block_type',
                         ['core/navigation']
                     )]
+                ),
+                new ConfiguredCodeSample(
+                    'automatic_feed_links();',
+                    "add_theme_support('automatic-feed-links');",
+                    [new FunctionRenameWithArguments('automatic_feed_links', 'add_theme_support', ['automatic-feed-links'], argumentCount: 0)]
                 ),
             ]
         );

@@ -6,6 +6,8 @@ use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
 use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
+use Fsylum\RectorWordPress\Rules\FuncCall\RenameFunctionWithArgumentsRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionRenameWithArguments;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
@@ -54,6 +56,10 @@ return static function (RectorConfig $rectorConfig): void {
         new RemoveFuncCallArg('wp_get_sidebars_widgets', 0),
     ]);
 
+    $rectorConfig->ruleWithConfiguration(RenameFunctionWithArgumentsRector::class, [
+        new FunctionRenameWithArguments('wp_specialchars', 'esc_html', [], argumentCount: 1),
+    ]);
+
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         '__ngettext'                 => '_n',
         '__ngettext_noop'            => '_n_noop',
@@ -96,7 +102,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_category_children
      * - register_sidebar_widget
      * - register_widget_control
-     * - wp_specialchars
+     * - wp_specialchars (with more than one argument)
      *
      * METHODS
      * - wp_xmlrpc_server::login_pass_ok

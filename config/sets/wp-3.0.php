@@ -7,6 +7,8 @@ use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\ValueObject\FunctionParameterPrepender;
 use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
+use Fsylum\RectorWordPress\Rules\FuncCall\RenameFunctionWithArgumentsRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionRenameWithArguments;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -57,6 +59,12 @@ return static function (RectorConfig $rectorConfig): void {
         new FunctionParameterPrepender('get_user_details', 'login'),
     ]);
 
+    $rectorConfig->ruleWithConfiguration(RenameFunctionWithArgumentsRector::class, [
+        new FunctionRenameWithArguments('automatic_feed_links', 'add_theme_support', ['automatic-feed-links'], argumentCount: 0),
+        new FunctionRenameWithArguments('get_profile', 'get_the_author_meta', [], argumentCount: 1),
+        new FunctionRenameWithArguments('is_site_admin', 'is_super_admin', [], argumentCount: 0),
+    ]);
+
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'activate_sitewide_plugin'     => '__return_false',
         'add_option_update_handler'    => 'register_setting',
@@ -105,17 +113,17 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp-includes/rss.php
      *
      * FUNCTIONS
-     * - automatic_feed_links
+     * - automatic_feed_links (with an argument)
      * - delete_usermeta
      * - funky_javascript_callback
      * - funky_javascript_fix
      * - get_blog_list
      * - get_most_active_blogs
-     * - get_profile
+     * - get_profile (with a user)
      * - get_usermeta
      * - graceful_fail
      * - install_blog_defaults
-     * - is_site_admin
+     * - is_site_admin (with a user)
      * - update_usermeta
      * - wp_dropdown_cats
      * - wpmu_checkAvailableSpace

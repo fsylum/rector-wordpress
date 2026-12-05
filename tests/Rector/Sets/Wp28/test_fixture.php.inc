@@ -35,6 +35,8 @@ $foo = __ngettext_noop('foo', 'bar', 'baz');
 attribute_escape('foo');
 get_catname(1);
 js_escape('foo');
+echo wp_specialchars($text);
+echo wp_specialchars($text, ENT_QUOTES);
 
 unregister_sidebar_widget('foo');
 unregister_widget_control('foo');
@@ -78,6 +80,8 @@ $foo = _n_noop('foo', 'bar', 'baz');
 esc_attr('foo');
 get_cat_name(1);
 esc_js('foo');
+echo esc_html($text);
+echo wp_specialchars($text, ENT_QUOTES);
 
 wp_unregister_sidebar_widget('foo');
 wp_unregister_widget_control('foo');
