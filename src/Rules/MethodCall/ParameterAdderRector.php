@@ -2,13 +2,13 @@
 
 namespace Fsylum\RectorWordPress\Rules\MethodCall;
 
+use Fsylum\RectorWordPress\NodeAnalyzer\WordPressMethodCallMatcher;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node;
 use PhpParser\Node\Arg;
 use Fsylum\RectorWordPress\ValueObject\MethodParameterAdder;
 use PhpParser\BuilderHelpers;
-use PHPStan\Type\ObjectType;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
@@ -23,6 +23,8 @@ final class ParameterAdderRector extends AbstractRector implements ConfigurableR
     private array $configuration = [];
     private bool $hasChanged     = false;
 
+    public function __construct(private readonly WordPressMethodCallMatcher $wordPressMethodCallMatcher) {}
+
     public function getNodeTypes(): array
     {
         return [MethodCall::class, StaticCall::class];
@@ -36,7 +38,7 @@ final class ParameterAdderRector extends AbstractRector implements ConfigurableR
         $this->hasChanged = false;
 
         foreach ($this->configuration as $config) {
-            if (!$this->isObjectTypeMatch($node, $config->getObjectType())) {
+            if (!$this->wordPressMethodCallMatcher->isCallToMethodOf($node, $config->getObjectType()->getClassName())) {
                 continue;
             }
 
@@ -116,14 +118,5 @@ final class ParameterAdderRector extends AbstractRector implements ConfigurableR
                 ),
             ]
         );
-    }
-
-    private function isObjectTypeMatch(MethodCall|StaticCall $call, ObjectType $objectType): bool
-    {
-        if ($call instanceof MethodCall) {
-            return $this->isObjectType($call->var, $objectType);
-        }
-
-        return $this->isObjectType($call->class, $objectType);
     }
 }

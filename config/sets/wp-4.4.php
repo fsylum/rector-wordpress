@@ -5,6 +5,8 @@ use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\ValueObject\RemoveFuncCallArg;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
+use Rector\Transform\Rector\StaticCall\StaticCallToFuncCallRector;
+use Rector\Transform\ValueObject\StaticCallToFuncCall;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
@@ -16,12 +18,18 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveMethodCallRector::class, [
+        '_update_option'     => 'WP_Customize_Setting',
+        '_update_theme_mod'  => 'WP_Customize_Setting',
         'flush_widget_cache' => 'WP_Widget_Recent_Comments',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'force_ssl_login' => 'force_ssl_admin',
         'post_permalink'  => 'get_permalink',
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(StaticCallToFuncCallRector::class, [
+        new StaticCallToFuncCall('WP_Http', 'parse_url', 'wp_parse_url'),
     ]);
 
     /*

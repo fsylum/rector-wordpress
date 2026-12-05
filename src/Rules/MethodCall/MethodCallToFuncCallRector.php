@@ -2,12 +2,12 @@
 
 namespace Fsylum\RectorWordPress\Rules\MethodCall;
 
+use Fsylum\RectorWordPress\NodeAnalyzer\WordPressMethodCallMatcher;
 use Fsylum\RectorWordPress\ValueObject\MethodCallToFuncCall;
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Name;
-use PHPStan\Type\ObjectType;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
@@ -23,6 +23,8 @@ final class MethodCallToFuncCallRector extends AbstractRector implements Configu
      * @var array<MethodCallToFuncCall>
      */
     private array $configuration = [];
+
+    public function __construct(private readonly WordPressMethodCallMatcher $wordPressMethodCallMatcher) {}
 
     public function getNodeTypes(): array
     {
@@ -43,7 +45,7 @@ final class MethodCallToFuncCallRector extends AbstractRector implements Configu
                 continue;
             }
 
-            if (!$this->isObjectType($node->var, new ObjectType($config->getObjectType()))) {
+            if (!$this->wordPressMethodCallMatcher->isCallToMethodOf($node, $config->getObjectType())) {
                 continue;
             }
 

@@ -2,11 +2,11 @@
 
 namespace Fsylum\RectorWordPress\Rules\MethodCall;
 
+use Fsylum\RectorWordPress\NodeAnalyzer\WordPressMethodCallMatcher;
 use PhpParser\Node\Stmt\Expression;
 use PhpParser\Node;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\NodeVisitor;
-use PHPStan\Type\ObjectType;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
@@ -19,6 +19,8 @@ final class RemoveMethodCallRector extends AbstractRector implements Configurabl
      * @var array<string, string>
      */
     private array $configuration = [];
+
+    public function __construct(private readonly WordPressMethodCallMatcher $wordPressMethodCallMatcher) {}
 
     public function getNodeTypes(): array
     {
@@ -37,7 +39,7 @@ final class RemoveMethodCallRector extends AbstractRector implements Configurabl
         }
 
         foreach ($this->configuration as $method => $class) {
-            if (!$this->isObjectTypeMatch($expr, $class)) {
+            if (!$this->wordPressMethodCallMatcher->isCallToMethodOf($expr, $class)) {
                 continue;
             }
 
@@ -81,12 +83,5 @@ final class RemoveMethodCallRector extends AbstractRector implements Configurabl
                 ),
             ]
         );
-    }
-
-    private function isObjectTypeMatch(MethodCall $methodCall, string $class): bool
-    {
-        $objectType = new ObjectType($class);
-
-        return $this->isObjectType($methodCall->var, $objectType);
     }
 }

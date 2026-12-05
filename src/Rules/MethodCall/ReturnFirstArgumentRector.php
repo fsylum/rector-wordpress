@@ -2,10 +2,10 @@
 
 namespace Fsylum\RectorWordPress\Rules\MethodCall;
 
+use Fsylum\RectorWordPress\NodeAnalyzer\WordPressMethodCallMatcher;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node;
-use PHPStan\Type\ObjectType;
 use Rector\Contract\Rector\ConfigurableRectorInterface;
 use Rector\Rector\AbstractRector;
 use Symplify\RuleDocGenerator\ValueObject\CodeSample\ConfiguredCodeSample;
@@ -18,6 +18,8 @@ final class ReturnFirstArgumentRector extends AbstractRector implements Configur
      * @var array<string, string>
      */
     private array $configuration;
+
+    public function __construct(private readonly WordPressMethodCallMatcher $wordPressMethodCallMatcher) {}
 
     public function getNodeTypes(): array
     {
@@ -34,7 +36,7 @@ final class ReturnFirstArgumentRector extends AbstractRector implements Configur
         }
 
         foreach ($this->configuration as $method => $class) {
-            if (!$this->isObjectTypeMatch($node, $class)) {
+            if (!$this->wordPressMethodCallMatcher->isCallToMethodOf($node, $class)) {
                 continue;
             }
 
@@ -85,12 +87,5 @@ final class ReturnFirstArgumentRector extends AbstractRector implements Configur
                 ),
             ]
         );
-    }
-
-    private function isObjectTypeMatch(MethodCall $methodCall, string $class): bool
-    {
-        $objectType = new ObjectType($class);
-
-        return $this->isObjectType($methodCall->var, $objectType);
     }
 }

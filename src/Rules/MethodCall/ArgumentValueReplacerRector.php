@@ -2,6 +2,7 @@
 
 namespace Fsylum\RectorWordPress\Rules\MethodCall;
 
+use Fsylum\RectorWordPress\NodeAnalyzer\WordPressMethodCallMatcher;
 use Fsylum\RectorWordPress\NodeManipulator\ArgumentValueReplacer;
 use Fsylum\RectorWordPress\ValueObject\MethodArgumentValueReplacement;
 use PhpParser\Node;
@@ -22,7 +23,10 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
      */
     private array $configuration = [];
 
-    public function __construct(private readonly ArgumentValueReplacer $argumentValueReplacer) {}
+    public function __construct(
+        private readonly ArgumentValueReplacer $argumentValueReplacer,
+        private readonly WordPressMethodCallMatcher $wordPressMethodCallMatcher
+    ) {}
 
     public function getNodeTypes(): array
     {
@@ -45,7 +49,7 @@ final class ArgumentValueReplacerRector extends AbstractRector implements Config
                 continue;
             }
 
-            if (!$this->isObjectType($node->var, $config->getObjectType())) {
+            if (!$this->wordPressMethodCallMatcher->isCallToMethodOf($node, $config->getObjectType()->getClassName())) {
                 continue;
             }
 

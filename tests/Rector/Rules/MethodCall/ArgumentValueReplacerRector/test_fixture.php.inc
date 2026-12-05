@@ -14,6 +14,27 @@ $query->get('other_var');
 $user->get('old_var');
 $user->has_cap(...);
 
+class Plain_Get_Child extends WP_Query
+{
+    public function run()
+    {
+        $this->get('old_var');
+    }
+}
+
+class Overriding_Get_Child extends WP_Query
+{
+    public function get($query_var, $default_value = '')
+    {
+        return null;
+    }
+
+    public function run()
+    {
+        $this->get('old_var');
+    }
+}
+
 ?>
 -----
 <?php
@@ -31,5 +52,26 @@ $query->get('new_var');
 $query->get('other_var');
 $user->get('old_var');
 $user->has_cap(...);
+
+class Plain_Get_Child extends WP_Query
+{
+    public function run()
+    {
+        $this->get('new_var');
+    }
+}
+
+class Overriding_Get_Child extends WP_Query
+{
+    public function get($query_var, $default_value = '')
+    {
+        return null;
+    }
+
+    public function run()
+    {
+        $this->get('old_var');
+    }
+}
 
 ?>
