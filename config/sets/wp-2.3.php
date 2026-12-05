@@ -23,7 +23,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - private_to_published
      *
      * ARGUMENTS
-     * - _future_post_hook:1
      * - add_option:3
+     * - get_the_excerpt:1 (bool)
      */
 };
