@@ -493,6 +493,14 @@ $foo = global_terms('foo');
 $foo = _wp_multiple_block_styles(['foo']);
 $test = sync_category_tag_slugs(['foo'], 'bar');
 
+class My_Settings_Controller extends WP_REST_Settings_Controller
+{
+    public function schema($schema)
+    {
+        return $this->set_additional_properties_to_false($schema);
+    }
+}
+
 // 6.2
 WP_Theme_JSON_Resolver::theme_has_support();
 
@@ -997,6 +1005,14 @@ $foo = __return_false();
 $foo = 'foo';
 $foo = ['foo'];
 $test = ['foo'];
+
+class My_Settings_Controller extends WP_REST_Settings_Controller
+{
+    public function schema($schema)
+    {
+        return rest_default_additional_properties_to_false($schema);
+    }
+}
 
 // 6.2
 \wp_theme_has_theme_json();
