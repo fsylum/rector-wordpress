@@ -9,13 +9,11 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
         new RemoveFuncCallArg('convert_chars', 1),
+        new RemoveFuncCallArg('comments_link', 0),
     ]);
 
     /*
      * TODO: these are not handled currently
-     *
-     * ARGUMENTS
-     * - comments_link:1
      *
      * FUNCTIONS
      * - the_category_head
