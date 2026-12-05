@@ -43,6 +43,7 @@ gzip_compression();
 comments_rss_link();
 wp_clearcookie();
 $foo = wp_get_cookie_login();
+echo _c('Draft|post status', 'my-plugin');
 
 // 2.7
 discover_pingback_server_uri('foo', 'bar');
@@ -457,6 +458,7 @@ __return_false();
 post_comments_feed_link('Comments RSS');
 wp_clear_auth_cookie();
 $foo = __return_false();
+echo before_last_bar(translate('Draft|post status', 'my-plugin'));
 
 // 2.7
 discover_pingback_server_uri('foo');
