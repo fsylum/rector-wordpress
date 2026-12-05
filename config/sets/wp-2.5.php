@@ -1,5 +1,7 @@
 <?php
 
+use Fsylum\RectorWordPress\Rules\FuncCall\ParameterAdderRector;
+use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -15,13 +17,19 @@ return static function (RectorConfig $rectorConfig): void {
         new RemoveFuncCallArg('xfn_check', 2),
     ]);
 
+    $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
+        new FunctionParameterAdder('comments_rss_link', 0, 'Comments RSS'),
+    ]);
+
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallRector::class, [
         'documentation_link',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
-        'comments_rss_link' => 'post_comments_feed_link',
-        'gzip_compression'  => '__return_false',
+        'comments_rss_link'   => 'post_comments_feed_link',
+        'gzip_compression'    => '__return_false',
+        'wp_clearcookie'      => 'wp_clear_auth_cookie',
+        'wp_get_cookie_login' => '__return_false',
     ]);
 
     /*
@@ -42,8 +50,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_author_rss_link
      * - get_category_rss_link
      * - get_the_attachment_link
-     * - wp_clearcookie
-     * - wp_get_cookie_login
      * - wp_login
      * - wp_setcookie
      */
