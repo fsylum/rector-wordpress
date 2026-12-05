@@ -40,6 +40,9 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * CONSTANTS
+     * - WPLANG
+     *
      * FUNCTIONS
      * - like_escape
      * - url_is_accessable_via_ssl
