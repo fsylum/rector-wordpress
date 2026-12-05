@@ -3,6 +3,13 @@
     "description": "Rector upgrades rules for WordPress",
     "license": "MIT",
     "type": "rector-extension",
+    "keywords": [
+        "rector",
+        "wordpress",
+        "refactoring",
+        "upgrade",
+        "dev"
+    ],
     "require": {
         "php": ">=8.2",
         "php-stubs/wordpress-stubs": "^7.1",
