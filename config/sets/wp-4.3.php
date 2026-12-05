@@ -3,6 +3,7 @@
 use Fsylum\RectorWordPress\Rules\FuncCall\ReturnFirstArgumentRector;
 use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
+use Fsylum\RectorWordPress\Rules\MethodCall\ParentConstructorCallRector;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
@@ -14,6 +15,11 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_filter', 0, 'htmledit_pre', 'format_for_editor'),
+    ]);
+
+    $rectorConfig->ruleWithConfiguration(ParentConstructorCallRector::class, [
+        'WP_Widget',
+        'WP_Widget_Factory',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallRector::class, [
@@ -38,9 +44,11 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ARGUMENTS
+     * - wp_new_user_notification:2 (plain-text password, ignored)
+     *
      * FUNCTIONS
      * - wp_ajax_wp_fullscreen_save_post
-     * - wp_new_user_notification
      * - wp_richedit_pre
      *
      * FILTERS

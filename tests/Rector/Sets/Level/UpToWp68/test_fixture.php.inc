@@ -277,6 +277,14 @@ add_filter('htmledit_pre', '__return_empty_string');
 preview_theme();
 $foo = preview_theme_ob_filter('bar');
 
+class My_Widget extends WP_Widget
+{
+    public function __construct()
+    {
+        $this->WP_Widget('my_widget', 'My Widget');
+    }
+}
+
 // 4.4
 get_site_option('foo', 'bar', 'baz');
 get_wp_title_rss('foo');
@@ -672,6 +680,14 @@ $baz = __return_empty_string();
 $foo = format_for_editor('bar');
 add_filter('format_for_editor', '__return_empty_string');
 $foo = 'bar';
+
+class My_Widget extends WP_Widget
+{
+    public function __construct()
+    {
+        parent::__construct('my_widget', 'My Widget');
+    }
+}
 
 // 4.4
 get_site_option('foo', 'bar');

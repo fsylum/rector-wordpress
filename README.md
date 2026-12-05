@@ -59,6 +59,20 @@ return RectorConfig::configure()
     ]);
 ```
 
+## PHP 4 Style Constructors
+
+The WordPress 4.3 set turns calls such as `parent::WP_Widget(...)` into `parent::__construct(...)`, but a widget that declares its own constructor in the PHP 4 style, named after its class, keeps it. Since PHP 8 such a method is no longer a constructor, so the widget is never set up. Rector's built-in `Php4ConstructorRector` (part of the `php70` set) renames it to `__construct()`:
+
+```php
+use Fsylum\RectorWordPress\Set\WordPressLevelSetList;
+use Rector\Config\RectorConfig;
+use Rector\Php70\Rector\ClassMethod\Php4ConstructorRector;
+
+return RectorConfig::configure()
+    ->withSets([WordPressLevelSetList::UP_TO_WP_7_0])
+    ->withRules([Php4ConstructorRector::class]);
+```
+
 ## Supported WordPress Versions
 
 This package provides upgrade rules for WordPress versions from 0.71 to 7.0, covering:
