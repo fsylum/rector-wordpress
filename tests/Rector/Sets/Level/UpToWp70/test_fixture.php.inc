@@ -221,6 +221,8 @@ $wpdb->escape('bar');
 
 // 3.7
 foo();
+$term = _search_terms_tidy($term);
+$transport = new WP_HTTP_Fsockopen();
 the_attachment_links();
 
 // 3.8
@@ -643,6 +645,8 @@ esc_sql('bar');
 
 // 3.7
 foo();
+$term = trim($term, "\"'\n\r ");
+$transport = new \WP_Http_Streams();
 
 // 3.8
 wp_notify_postauthor(1);
