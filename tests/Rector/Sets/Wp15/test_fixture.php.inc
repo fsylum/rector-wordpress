@@ -2,6 +2,7 @@
 
 add_action('retreive_password', 'foo');
 add_filter('rewrite_rules', 'foo');
+comments_link('foo', 'bar');
 
 ?>
 -----
@@ -9,5 +10,6 @@ add_filter('rewrite_rules', 'foo');
 
 add_action('retrieve_password', 'foo');
 add_filter('mod_rewrite_rules', 'foo');
+comments_link('foo');
 
 ?>

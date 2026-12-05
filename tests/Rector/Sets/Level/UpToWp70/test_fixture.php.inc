@@ -2,6 +2,7 @@
 
 // 0.71
 convert_chars('foo', 'bar');
+comments_link('foo', 'bar');
 
 // 1.2
 permalink_link();
@@ -407,6 +408,7 @@ block_core_navigation_block_contains_core_navigation(['foo']);
 
 // 0.71
 convert_chars('foo');
+comments_link();
 
 // 1.2
 the_permalink();
