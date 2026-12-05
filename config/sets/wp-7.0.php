@@ -10,6 +10,7 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'addslashes_gpc'                                    => 'wp_slash',
+        'block_core_navigation_link_render_submenu_icon'    => 'block_core_shared_navigation_render_submenu_icon',
         'block_core_navigation_submenu_render_submenu_icon' => 'block_core_shared_navigation_render_submenu_icon',
     ]);
 
@@ -25,8 +26,7 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * FUNCTIONS
-     * - wp_sanitize_script_attributes: no safe automatic replacement. It returns a string of HTML
-     *   attributes, whereas its suggested replacements wp_get_script_tag() / wp_get_inline_script_tag()
-     *   return a full <script> tag and take different arguments, so a rename would produce broken output.
+     * - block_core_navigation_link_build_css_font_sizes
+     * - wp_sanitize_script_attributes (returns attributes; its replacements return a whole <script> tag)
      */
 };

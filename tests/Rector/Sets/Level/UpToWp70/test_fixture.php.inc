@@ -580,6 +580,7 @@ $utf8 = _wp_can_use_pcre_u(true);
 // 7.0
 addslashes_gpc('foo');
 block_core_navigation_submenu_render_submenu_icon();
+block_core_navigation_link_render_submenu_icon();
 block_core_navigation_block_contains_core_navigation(['foo']);
 
 ?>
@@ -1102,6 +1103,7 @@ $utf8 = _wp_can_use_pcre_u();
 
 // 7.0
 wp_slash('foo');
+block_core_shared_navigation_render_submenu_icon();
 block_core_shared_navigation_render_submenu_icon();
 block_core_navigation_block_tree_has_block_type(['foo'], 'core/navigation');
 
