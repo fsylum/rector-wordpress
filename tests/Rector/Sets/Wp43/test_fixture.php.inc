@@ -30,7 +30,7 @@ $baz = __return_empty_string();
 
 $foo = format_for_editor('bar');
 
-add_filter('format_for_editor', '__return_empty_string');
+add_filter('htmledit_pre', '__return_empty_string');
 
 $foo = 'bar';
 

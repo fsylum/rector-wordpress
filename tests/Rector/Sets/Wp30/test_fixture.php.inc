@@ -52,6 +52,11 @@ add_action('edit_tag_form', 'cb');
 
 $foo = mu_options('bar');
 
+gzip_compression();
+$foo = wp_get_cookie_login();
+remove_action('edit_category_form_pre', 'foo');
+has_action('edit_category_form_pre', 'foo');
+
 ?>
 -----
 <?php
@@ -96,9 +101,14 @@ add_action('category_pre_edit_form', 'cb');
 add_action('link_category_pre_edit_form', 'cb');
 add_action('category_edit_form_fields', 'cb');
 add_action('link_category_edit_form_fields', 'cb');
-add_filter('add_signup_meta', 'cb');
+add_filter('signup_create_blog_meta', 'cb');
 add_action('edit_tag_form', 'cb');
 
 $foo = 'bar';
+
+__return_false();
+$foo = __return_false();
+remove_action('category_pre_edit_form', 'foo');
+has_action('category_pre_edit_form', 'foo');
 
 ?>

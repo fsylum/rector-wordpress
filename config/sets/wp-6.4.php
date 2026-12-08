@@ -2,7 +2,6 @@
 
 use Fsylum\RectorWordPress\Rules\ConstFetch\ConstToFuncCallRector;
 use Rector\Config\RectorConfig;
-use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
@@ -10,10 +9,6 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(ConstToFuncCallRector::class, [
         'STYLESHEETPATH' => 'get_stylesheet_directory',
         'TEMPLATEPATH'   => 'get_template_directory',
-    ]);
-
-    $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
-        'wp_img_tag_add_decoding_attr' => 'wp_img_tag_add_loading_optimization_attrs',
     ]);
 
     /*
@@ -36,6 +31,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - print_emoji_styles (called directly)
      * - the_block_template_skip_link (called directly)
      * - wp_admin_bar_header (called directly)
+     * - wp_img_tag_add_decoding_attr (replacement also adds loading and fetchpriority)
      * - wp_update_https_detection_errors
      *
      * METHODS

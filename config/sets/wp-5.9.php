@@ -1,19 +1,13 @@
 <?php
 
 use Rector\Config\RectorConfig;
-use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
-use Rector\Removing\ValueObject\RemoveFuncCallArg;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 use Rector\Transform\Rector\StaticCall\StaticCallToFuncCallRector;
 use Rector\Transform\ValueObject\StaticCallToFuncCall;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
-
-    $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
-        new RemoveFuncCallArg('_load_remote_block_patterns', 0),
-    ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallRector::class, [
         'wp_oembed_add_host_js',
@@ -32,6 +26,7 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * ARGUMENTS
+     * - _load_remote_block_patterns:1 (returns early unless the screen is the block editor)
      * - get_users:1 ('who' => 'authors')
      * - WP_Theme_JSON::get_stylesheet:1 (type as a string)
      * - WP_Theme_JSON_Resolver::get_merged_data:1 (array of settings)

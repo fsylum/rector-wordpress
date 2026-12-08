@@ -12,6 +12,10 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_action', 0, 'retreive_password', 'retrieve_password'),
         new FunctionArgumentValueReplacement('add_filter', 0, 'rewrite_rules', 'mod_rewrite_rules'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'retreive_password', 'retrieve_password'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'rewrite_rules', 'mod_rewrite_rules'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'retreive_password', 'retrieve_password'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'rewrite_rules', 'mod_rewrite_rules'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [

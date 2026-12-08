@@ -8,25 +8,19 @@ use Fsylum\RectorWordPress\ValueObject\FunctionParameterAdder;
 use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
 use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Rector\Config\RectorConfig;
-use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
-use Rector\Removing\ValueObject\RemoveFuncCallArg;
 use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
-use Rector\Renaming\Rector\MethodCall\RenameMethodRector;
-use Rector\Renaming\ValueObject\MethodCallRename;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_filter', 0, 'blog_details', 'site_details'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'blog_details', 'site_details'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'blog_details', 'site_details'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(ParameterAdderRector::class, [
         new FunctionParameterAdder('get_paged_template', 0, 'paged'),
-    ]);
-
-    $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
-        new RemoveFuncCallArg('unregister_setting', 2),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveMethodCallRector::class, [
@@ -40,10 +34,6 @@ return static function (RectorConfig $rectorConfig): void {
         'get_paged_template' => 'get_query_template',
     ]);
 
-    $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
-        new MethodCallRename('WP_Roles', 'reinit', 'for_site'),
-    ]);
-
     $rectorConfig->ruleWithConfiguration(ReturnFirstArgumentRector::class, [
         'remove_preview_signature' => 'WP_Customize_Manager',
     ]);
@@ -52,6 +42,9 @@ return static function (RectorConfig $rectorConfig): void {
 
     /*
      * TODO: these are not handled currently
+     *
+     * ARGUMENTS
+     * - unregister_setting:3 (removes that callback from sanitize_option_{$option_name})
      *
      * FILES
      * - wp-admin/includes/class-wp-upgrader-skins.php
@@ -73,5 +66,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - WP_Customize_Manager::wp_die_handler
      * - WP_Customize_Manager::wp_redirect_status
      * - WP_Customize_Nav_Menu_Setting::_sort_menus_by_orderby
+     * - WP_Roles::reinit (WP_Roles::for_site() arrives in 4.9; converted by wp-4.9)
      */
 };

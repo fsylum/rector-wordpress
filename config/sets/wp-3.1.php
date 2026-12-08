@@ -12,6 +12,8 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_filter', 0, 'tag_rewrite_rules', 'post_tag_rewrite_rules'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'tag_rewrite_rules', 'post_tag_rewrite_rules'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'tag_rewrite_rules', 'post_tag_rewrite_rules'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [

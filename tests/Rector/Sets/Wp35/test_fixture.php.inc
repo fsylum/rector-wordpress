@@ -50,7 +50,7 @@ $wpdb = new wpdb;
 $wpdb->has_cap('collation');
 
 switch_to_blog(1);
-wp_create_thumbnail('foo', 1);
+wp_create_thumbnail('foo', 1, 'bar');
 
 $post = new WP_Post;
 

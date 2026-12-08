@@ -30,6 +30,8 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * CLASSES
+     * - Services_JSON
+     * - Services_JSON_Error
      * - WP_Privacy_Data_Export_Requests_Table
      * - WP_Privacy_Data_Removal_Requests_Table
      *

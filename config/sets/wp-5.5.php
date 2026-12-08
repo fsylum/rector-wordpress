@@ -18,6 +18,10 @@ return static function (RectorConfig $rectorConfig): void {
         new FunctionArgumentValueReplacement('add_option', 0, 'comment_whitelist', 'comment_previously_approved'),
         new FunctionArgumentValueReplacement('get_option', 0, 'blacklist_keys', 'disallowed_keys'),
         new FunctionArgumentValueReplacement('get_option', 0, 'comment_whitelist', 'comment_previously_approved'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'wp_blacklist_check', 'wp_check_comment_disallowed_list'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'whitelist_options', 'allowed_options'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'wp_blacklist_check', 'wp_check_comment_disallowed_list'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'whitelist_options', 'allowed_options'),
         new FunctionArgumentValueReplacement('update_option', 0, 'blacklist_keys', 'disallowed_keys'),
         new FunctionArgumentValueReplacement('update_option', 0, 'comment_whitelist', 'comment_previously_approved'),
     ]);
@@ -50,5 +54,8 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * METHODS
      * - WP_Community_Events::format_event_data_time
+     *
+     * PROPERTIES
+     * - PHPMailer\PHPMailer\PHPMailer::$SingleTo (deprecated by the bundled PHPMailer 6.0, shipped in WP 5.5)
      */
 };

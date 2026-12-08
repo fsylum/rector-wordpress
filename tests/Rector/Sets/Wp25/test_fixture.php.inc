@@ -21,9 +21,9 @@ wp_login('foo', 'bar');
 xfn_check('foo', 'bar');
 
 post_comments_feed_link('foo');
-__return_false();
+gzip_compression();
 post_comments_feed_link('Comments RSS');
 wp_clear_auth_cookie();
-$foo = __return_false();
+$foo = wp_get_cookie_login();
 
 ?>

@@ -18,6 +18,8 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_filter', 0, 'tagsperpage', 'edit_tags_per_page'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'tagsperpage', 'edit_tags_per_page'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'tagsperpage', 'edit_tags_per_page'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(ParameterPrependerRector::class, [

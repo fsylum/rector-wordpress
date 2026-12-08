@@ -11,6 +11,10 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_filter', 0, 'user_erasure_complete_email_headers', 'user_erasure_fulfillment_email_headers'),
         new FunctionArgumentValueReplacement('add_filter', 0, 'user_erasure_complete_email_subject', 'user_erasure_fulfillment_email_subject'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'user_erasure_complete_email_headers', 'user_erasure_fulfillment_email_headers'),
+        new FunctionArgumentValueReplacement('has_filter', 0, 'user_erasure_complete_email_subject', 'user_erasure_fulfillment_email_subject'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'user_erasure_complete_email_headers', 'user_erasure_fulfillment_email_headers'),
+        new FunctionArgumentValueReplacement('remove_filter', 0, 'user_erasure_complete_email_subject', 'user_erasure_fulfillment_email_subject'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [

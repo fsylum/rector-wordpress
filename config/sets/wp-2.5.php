@@ -26,10 +26,8 @@ return static function (RectorConfig $rectorConfig): void {
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
-        'comments_rss_link'   => 'post_comments_feed_link',
-        'gzip_compression'    => '__return_false',
-        'wp_clearcookie'      => 'wp_clear_auth_cookie',
-        'wp_get_cookie_login' => '__return_false',
+        'comments_rss_link' => 'post_comments_feed_link',
+        'wp_clearcookie'    => 'wp_clear_auth_cookie',
     ]);
 
     /*
@@ -50,6 +48,8 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_author_rss_link
      * - get_category_rss_link
      * - get_the_attachment_link
+     * - gzip_compression (__return_false() arrives in 3.0; converted by wp-3.0)
+     * - wp_get_cookie_login (__return_false() arrives in 3.0; converted by wp-3.0)
      * - wp_login
      * - wp_setcookie
      */

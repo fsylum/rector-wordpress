@@ -1,8 +1,6 @@
 <?php
 
 use Fsylum\RectorWordPress\Rules\FuncCall\ReturnFirstArgumentRector;
-use Fsylum\RectorWordPress\Rules\FuncCall\ArgumentValueReplacerRector;
-use Fsylum\RectorWordPress\ValueObject\FunctionArgumentValueReplacement;
 use Fsylum\RectorWordPress\Rules\MethodCall\ParentConstructorCallRector;
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallArgRector;
@@ -12,10 +10,6 @@ use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
-
-    $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
-        new FunctionArgumentValueReplacement('add_filter', 0, 'htmledit_pre', 'format_for_editor'),
-    ]);
 
     $rectorConfig->ruleWithConfiguration(ParentConstructorCallRector::class, [
         'WP_Widget',
@@ -52,6 +46,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_richedit_pre
      *
      * FILTERS
+     * - htmledit_pre (format_for_editor fires only when TinyMCE loads, for both editors)
      * - richedit_pre
      *
      * METHODS

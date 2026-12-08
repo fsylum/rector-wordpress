@@ -16,11 +16,11 @@ if (FORCE_SSL_LOGIN) {
 
 delete_plugins(['foo']);
 
-$bar = get_terms(['taxonomy' => 'category', 'fields' => 'ids', 'get' => 'all']);
+$bar = get_terms('category', ['fields' => 'ids', 'get' => 'all']);
 
-define('FORCE_SSL_ADMIN', true);
+define('FORCE_SSL_LOGIN', true);
 
-if (FORCE_SSL_ADMIN) {
+if (FORCE_SSL_LOGIN) {
     echo 'foo';
 }
 

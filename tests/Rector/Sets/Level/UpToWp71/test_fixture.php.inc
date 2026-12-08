@@ -722,7 +722,7 @@ add_action('category_pre_edit_form', 'cb');
 add_action('link_category_pre_edit_form', 'cb');
 add_action('category_edit_form_fields', 'cb');
 add_action('link_category_edit_form_fields', 'cb');
-add_filter('add_signup_meta', 'cb');
+add_filter('signup_create_blog_meta', 'cb');
 add_action('edit_tag_form', 'cb');
 $foo = 'bar';
 
@@ -794,7 +794,7 @@ $bar = ['bar'];
 $baz = ['baz'];
 
 // 3.6
-size_format(1);
+wp_convert_bytes_to_hr(1);
 $wpdb = new wpdb;
 esc_sql('foo');
 esc_sql('bar');
@@ -817,8 +817,8 @@ $network = get_current_site();
 // 4.0
 delete_plugins(['foo']);
 $bar = get_terms(['taxonomy' => 'category', 'fields' => 'ids', 'get' => 'all']);
-define('FORCE_SSL_ADMIN', true);
-$foo = FORCE_SSL_ADMIN;
+define('FORCE_SSL_LOGIN', true);
+$foo = FORCE_SSL_LOGIN;
 
 // 4.1
 $foo = new WP_Customize_Image_Control;
@@ -834,7 +834,7 @@ $foo = __return_empty_string();
 $bar = __return_empty_string();
 $baz = __return_empty_string();
 $foo = format_for_editor('bar');
-add_filter('format_for_editor', '__return_empty_string');
+add_filter('htmledit_pre', '__return_empty_string');
 $foo = 'bar';
 
 class My_Widget extends WP_Widget
@@ -900,7 +900,7 @@ install_search_form();
 $foo = __return_empty_string();
 
 // 4.7
-unregister_setting('foo', 'bar');
+unregister_setting('foo', 'bar', 'baz');
 get_query_template('paged');
 $foo = 'bar';
 $bar = preg_replace('%&\s*\{[^}]*(\}\s*;?|$)%', '', $foo);
@@ -925,7 +925,7 @@ $bar->for_site(1);
 foo();
 
 // 5.2
-add_filter('login_headertext', '__return_empty_string');
+add_filter('login_headertitle', '__return_empty_string');
 
 // 5.3
 $foo = 'bar';
@@ -998,8 +998,8 @@ class My_Overriding_Search_Handler extends WP_REST_Post_Search_Handler
 }
 
 // 5.6
-wp_slash('foo');
-wp_slash(['foo']);
+addslashes_strings_only('foo');
+wp_slash_strings_only(['foo']);
 $count = wp_count_terms(['taxonomy' => 'category', 'hide_empty' => false]);
 
 class My_Meta_Fields extends WP_REST_Post_Meta_Fields
@@ -1024,7 +1024,7 @@ add_filter('user_erasure_fulfillment_email_subject', 'my_subject', 10, 3);
 add_filter('user_erasure_fulfillment_email_headers', 'my_headers', 10, 5);
 
 // 5.9
-_load_remote_block_patterns();
+_load_remote_block_patterns('foo');
 remove_action('wp_head', 'wp_oembed_add_host_js');
 wp_readonly( 'foo', true, false );
 wp_get_duotone_filter_property(['foo', 'bar']);
@@ -1067,7 +1067,7 @@ $class = new WP_Metadata_Lazyloader;
 $class->lazyload_meta_callback('foo', 0, '', false, 'comment');
 $class->lazyload_meta_callback('foo', 0, '', false, 'term');
 block_core_navigation_link_build_css_colors(['foo'], ['bar'], false);
-wp_img_tag_add_loading_optimization_attrs('foo', 'bar');
+wp_img_tag_add_loading_attr('foo', 'bar');
 
 // 6.4
 print_embed_styles();
@@ -1075,7 +1075,7 @@ print_emoji_styles();
 wp_admin_bar_header();
 _admin_bar_bump_cb();
 remove_action('wp_print_styles', 'print_emoji_styles');
-wp_img_tag_add_loading_optimization_attrs('foo', 'bar');
+wp_img_tag_add_decoding_attr('foo', 'bar');
 $foo = \get_template_directory();
 $bar = \get_stylesheet_directory();
 
@@ -1083,8 +1083,8 @@ $bar = \get_stylesheet_directory();
 $class1 = new Custom_Image_Header;
 $class2 = new WP_Site_Icon;
 
-wp_copy_parent_attachment_properties('foo', 1, 'custom-header');
-wp_copy_parent_attachment_properties('foo', 1, 'site-icon');
+$class1->create_attachment_object('foo', 1);
+$class2->create_attachment_object('foo', 1);
 $changes = inject_ignored_hooked_blocks_metadata_attributes($changes);
 
 // 6.6

@@ -12,7 +12,7 @@ $wpdb->escape('bar');
 -----
 <?php
 
-size_format(1);
+wp_convert_bytes_to_hr(1);
 
 $wpdb = new wpdb;
 

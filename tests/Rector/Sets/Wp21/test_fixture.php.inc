@@ -35,7 +35,7 @@ wp_set_post_categories(2, ['foo', 'bar']);
 
 get_bookmark(1);
 get_option('foo');
-wp_tiny_mce();
+tinymce_include();
 wp_get_archives(['type' => 'postbypost', 'limit' => 10]);
 wp_link_pages(['before' => '<p>', 'after' => '</p>', 'nextpagelink' => 'next page', 'previouspagelink' => 'previous page']);
 wp_list_authors(['optioncount' => true, 'exclude_admin' => false]);

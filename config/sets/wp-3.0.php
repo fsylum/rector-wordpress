@@ -23,10 +23,17 @@ return static function (RectorConfig $rectorConfig): void {
         new FunctionArgumentValueReplacement('add_action', 0, 'edit_category_form_pre', 'category_pre_edit_form'),
         new FunctionArgumentValueReplacement('add_action', 0, 'edit_link_category_form_fields', 'link_category_edit_form_fields'),
         new FunctionArgumentValueReplacement('add_action', 0, 'edit_link_category_form_pre', 'link_category_pre_edit_form'),
-        new FunctionArgumentValueReplacement('add_filter', 0, 'signup_create_blog_meta', 'add_signup_meta'),
         new FunctionArgumentValueReplacement('add_settings_field', 3, 'misc', 'general'),
         new FunctionArgumentValueReplacement('add_settings_section', 3, 'misc', 'general'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'edit_category_form_fields', 'category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'edit_category_form_pre', 'category_pre_edit_form'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'edit_link_category_form_fields', 'link_category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'edit_link_category_form_pre', 'link_category_pre_edit_form'),
         new FunctionArgumentValueReplacement('register_setting', 0, 'misc', 'general'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'edit_category_form_fields', 'category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'edit_category_form_pre', 'category_pre_edit_form'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'edit_link_category_form_fields', 'link_category_edit_form_fields'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'edit_link_category_form_pre', 'link_category_pre_edit_form'),
         new FunctionArgumentValueReplacement('unregister_setting', 0, 'misc', 'general'),
     ]);
 
@@ -73,6 +80,7 @@ return static function (RectorConfig $rectorConfig): void {
         'get_alloptions'               => 'wp_load_alloptions',
         'get_user_details'             => 'get_user_by',
         'get_usernumposts'             => 'count_user_posts',
+        'gzip_compression'             => '__return_false',
         'is_main_blog'                 => 'is_main_site',
         'is_taxonomy'                  => 'taxonomy_exists',
         'is_term'                      => 'term_exists',
@@ -80,6 +88,7 @@ return static function (RectorConfig $rectorConfig): void {
         'remove_option_update_handler' => 'unregister_setting',
         'set_current_user'             => 'wp_set_current_user',
         'validate_email'               => 'is_email',
+        'wp_get_cookie_login'          => '__return_false',
         'wp_shrink_dimensions'         => 'wp_constrain_dimensions',
     ]);
 
@@ -108,9 +117,19 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_clear_scheduled_hook:2 (arguments not passed as an array)
      * - wp_dropdown_categories:1 ('type' => 'link')
      *
+     * CONSTANTS
+     * - VHOST (use the boolean SUBDOMAIN_INSTALL)
+     *
      * FILES
      * - wp-includes/class-snoopy.php
      * - wp-includes/rss.php
+     * - wp-includes/theme-compat/comments.php (theme without comments.php)
+     * - wp-includes/theme-compat/footer.php (theme without footer.php)
+     * - wp-includes/theme-compat/header.php (theme without header.php)
+     * - wp-includes/theme-compat/sidebar.php (theme without sidebar.php)
+     *
+     * FILTERS
+     * - signup_create_blog_meta (add_signup_meta also fires on user and first-site signups)
      *
      * FUNCTIONS
      * - automatic_feed_links (with an argument)
@@ -127,5 +146,8 @@ return static function (RectorConfig $rectorConfig): void {
      * - update_usermeta
      * - wp_dropdown_cats
      * - wpmu_checkAvailableSpace
+     *
+     * HEADERS
+     * - Site Wide Only (plugin header; use Network)
      */
 };

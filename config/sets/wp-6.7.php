@@ -31,6 +31,9 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * FILES
+     * - wp-includes/block-patterns/social-links-shared-background-color.php
+     *
      * FUNCTIONS
      * - wp_create_block_style_variation_instance_name
      * - wp_enqueue_global_styles_custom_css

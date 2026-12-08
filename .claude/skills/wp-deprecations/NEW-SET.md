@@ -7,7 +7,7 @@
 1. **`config/sets/wp-X.Y.php`**:
    - Imports `../config.php`, then has one `ruleWithConfiguration` block per rule, with blocks sorted by class name as written and entries sorted inside each block. When a set uses both the `FuncCall\` and `MethodCall\` variant of a rule, alias them `Func…` and `Method…`, as `wp-3.5.php` does.
    - `use` statements sorted alphabetically.
-   - Ends with the `TODO: these are not handled currently` comment. Its sections (`ACTIONS`, `ARGUMENTS`, `CLASSES`, `CONSTANTS`, `FILES`, `FILTERS`, `FUNCTIONS`, `METHODS`, `PROPERTIES`) and the lines inside them go in alphabetical order.
+   - Ends with the `TODO: these are not handled currently` comment. Its sections (`ACTIONS`, `ARGUMENTS`, `CLASSES`, `CONSTANTS`, `FILES`, `FILTERS`, `FUNCTIONS`, `HEADERS`, `METHODS`, `PROPERTIES`) and the lines inside them go in alphabetical order.
 2. **Set constants**:
    - `WP_X_Y` goes directly after `WP_<prev>` in `src/Set/WordPressSetList.php`. Constants such as `WP_EXTRA` follow it, so it does not go at the end of the file.
    - `UP_TO_WP_X_Y` goes after `UP_TO_WP_<prev>` in `src/Set/WordPressLevelSetList.php`.

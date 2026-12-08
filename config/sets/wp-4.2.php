@@ -18,4 +18,11 @@ return static function (RectorConfig $rectorConfig): void {
         'remove_prepreview_filters'         => 'WP_Customize_Widgets',
         'setup_widget_addition_previews'    => 'WP_Customize_Widgets',
     ]);
+
+    /*
+     * TODO: these are not handled currently
+     *
+     * ARGUMENTS
+     * - WP_Users_List_Table::single_row:2 (unused, but $numposts follows it)
+     */
 };

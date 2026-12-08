@@ -55,7 +55,6 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'get_link'         => 'get_bookmark',
         'get_settings'     => 'get_option',
-        'tinymce_include'  => 'wp_tiny_mce',
         'wp_get_post_cats' => 'wp_get_post_categories',
         'wp_set_post_cats' => 'wp_set_post_categories',
     ]);
@@ -94,6 +93,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - get_linksbyname
      * - get_linksbyname_withrating
      * - list_cats
+     * - tinymce_include (wp_tiny_mce() arrives in 2.7; converted by wp-2.7)
      * - wp_get_links
      * - wp_get_linksbyname
      * - wp_list_cats

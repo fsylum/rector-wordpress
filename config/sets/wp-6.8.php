@@ -8,8 +8,12 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->import(__DIR__ . '/../config.php');
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
-        new FunctionArgumentValueReplacement('add_action', 0, 'setted_transient', 'set_transient'),
         new FunctionArgumentValueReplacement('add_action', 0, 'setted_site_transient', 'set_site_transient'),
+        new FunctionArgumentValueReplacement('add_action', 0, 'setted_transient', 'set_transient'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'setted_site_transient', 'set_site_transient'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'setted_transient', 'set_transient'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'setted_site_transient', 'set_site_transient'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'setted_transient', 'set_transient'),
     ]);
 
     /*

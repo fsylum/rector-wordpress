@@ -40,6 +40,9 @@ class My_Overriding_Search_Handler extends WP_REST_Post_Search_Handler
     }
 }
 
+remove_action('wp_blacklist_check', 'foo');
+has_filter('whitelist_options', 'foo');
+
 ?>
 -----
 <?php
@@ -83,5 +86,8 @@ class My_Overriding_Search_Handler extends WP_REST_Post_Search_Handler
         return $this->detect_rest_item_route($post);
     }
 }
+
+remove_action('wp_check_comment_disallowed_list', 'foo');
+has_filter('allowed_options', 'foo');
 
 ?>

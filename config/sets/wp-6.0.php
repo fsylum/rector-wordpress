@@ -28,8 +28,5 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * METHODS
      * - WP_Theme_JSON::should_override_preset
-     *
-     * PROPERTIES
-     * - PHPMailer::$SingleTo
      */
 };

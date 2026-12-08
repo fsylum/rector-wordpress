@@ -64,7 +64,8 @@ return static function (RectorConfig $rectorConfig): void {
      * TODO: these are not handled currently
      *
      * ARGUMENTS
-     * - get_adjacent_post:3 (' and ' separator in excluded terms)
+     * - get_adjacent_post:2 (' and ' separator in excluded terms)
+     * - WP_Admin_Bar::add_node:1 ('my-account-with-avatar' / 'my-blogs' as parent)
      *
      * FILTERS
      *  - contextual_help

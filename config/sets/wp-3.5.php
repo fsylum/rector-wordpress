@@ -39,7 +39,6 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallArgRector::class, [
         new RemoveFuncCallArg('switch_to_blog', 1),
-        new RemoveFuncCallArg('wp_create_thumbnail', 2),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RemoveFuncCallRector::class, [
@@ -72,7 +71,11 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * ARGUMENTS
      * - image_edit_apply_changes:1
+     * - wp_save_image_file:2
      * - wp_stream_image:1
+     *
+     * CLASSES
+     * - wp_atom_server
      *
      * FILTERS
      * - image_edit_before_change
@@ -93,11 +96,10 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * METHODS
      * - Custom_Background::wp_set_background_image
-     * - wp_atom_server::__call
-     * - wp_atom_server::__callStatic
      * - WP_Object_Cache::reset
      * - wp_xmlrpc_server::blogger_getTemplate
      * - wp_xmlrpc_server::blogger_setTemplate
+     * - wpdb::supports_collation (untyped global $wpdb)
      *
      * PROPERTIES
      * - WP_Screen::$is_network

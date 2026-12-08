@@ -16,8 +16,8 @@ class My_Meta_Fields extends WP_REST_Post_Meta_Fields
 -----
 <?php
 
-wp_slash('foo');
-wp_slash(['foo']);
+addslashes_strings_only('foo');
+wp_slash_strings_only(['foo']);
 $count = wp_count_terms(['taxonomy' => 'category', 'hide_empty' => false]);
 
 class My_Meta_Fields extends WP_REST_Post_Meta_Fields

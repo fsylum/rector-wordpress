@@ -9,6 +9,8 @@ if (update_category_cache()) {
     echo 'foo';
 }
 
+remove_filter('tag_rewrite_rules', 'foo');
+
 ?>
 -----
 <?php
@@ -21,5 +23,7 @@ update_blog_status(1, 'foo', 'bar');
 if (__return_true()) {
     echo 'foo';
 }
+
+remove_filter('post_tag_rewrite_rules', 'foo');
 
 ?>

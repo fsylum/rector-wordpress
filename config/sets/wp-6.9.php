@@ -23,6 +23,8 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_script_add_data:2 / wp_style_add_data:2 / WP_Dependencies::add_data:2 ('conditional')
      *
      * FUNCTIONS
+     * - utf8_decode (core polyfill of the PHP function; see Rector's Php82 set)
+     * - utf8_encode (core polyfill of the PHP function; see Rector's Php82 set)
      * - wp_print_auto_sizes_contain_css_fix (called directly)
      */
 };

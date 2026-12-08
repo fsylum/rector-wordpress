@@ -2,7 +2,6 @@
 
 use Rector\Config\RectorConfig;
 use Rector\Removing\Rector\FuncCall\RemoveFuncCallRector;
-use Rector\Renaming\Rector\FuncCall\RenameFunctionRector;
 use Fsylum\RectorWordPress\Rules\MethodCall\MethodCallToFuncCallRector;
 use Fsylum\RectorWordPress\ValueObject\MethodCallToFuncCall;
 
@@ -18,10 +17,6 @@ return static function (RectorConfig $rectorConfig): void {
         'wp_nav_menu_locations_meta_box',
     ]);
 
-    $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
-        'wp_convert_bytes_to_hr' => 'size_format',
-    ]);
-
     /*
      * TODO: these are not handled currently
      *
@@ -30,6 +25,7 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * FUNCTIONS
      * - get_user_id_from_string
+     * - wp_convert_bytes_to_hr (size_format() rounds and formats differently)
      *
      * METHODS
      * - wpdb::_weak_escape (untyped global $wpdb)

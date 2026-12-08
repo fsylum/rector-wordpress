@@ -28,7 +28,6 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'block_core_navigation_submenu_build_css_colors' => 'block_core_navigation_link_build_css_colors',
-        'wp_img_tag_add_loading_attr'                    => 'wp_img_tag_add_loading_optimization_attrs',
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
@@ -55,6 +54,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_get_global_styles_svg_filters
      * - wp_get_loading_attr_default
      * - wp_global_styles_render_svg_filters
+     * - wp_img_tag_add_loading_attr (replacement also adds fetchpriority and decoding, and honours wp_lazy_loading_enabled)
      * - wp_queue_comments_for_comment_meta_lazyload
      * - wp_register_duotone_support
      * - wp_render_duotone_support

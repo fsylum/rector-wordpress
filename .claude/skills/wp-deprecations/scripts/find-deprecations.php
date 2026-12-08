@@ -10,8 +10,9 @@
  *   --unversioned   only deprecations with no literal version: @deprecated tags without one, and calls
  *                   that pass the version in a variable
  *
- * It reads four markers: @deprecated tags, the _deprecated_*() calls, _deprecated_argument() calls and
- * apply_filters_deprecated() / do_action_deprecated() calls. Calls are read with the tokenizer, so a
+ * It reads five markers: @deprecated tags, the _deprecated_*() calls, _deprecated_argument() calls,
+ * apply_filters_deprecated() / do_action_deprecated() calls, and "@since X.Y The $x parameter was deprecated"
+ * docblock lines (marker "since"), the only trace some deprecated arguments leave. Calls are read with the tokenizer, so a
  * version written on a later line than the call is still found. wp-content/ (bundled plugins and themes)
  * is skipped.
  */
@@ -46,6 +47,19 @@ const CALL_MARKERS = [
     '_deprecated_argument'     => 'argument',
     'apply_filters_deprecated' => 'filter',
     'do_action_deprecated'     => 'action',
+];
+
+const BUNDLED_LIBRARY_DIRECTORIES = [
+    'wp-includes/ID3/', 'wp-includes/PHPMailer/', 'wp-includes/Requests/', 'wp-includes/SimplePie/',
+    'wp-includes/sodium_compat/', 'wp-includes/Text/',
+];
+
+const STATEMENT_KINDS = [
+    'apply_filters'           => 'filter',
+    'apply_filters_ref_array' => 'filter',
+    'define'                  => 'constant',
+    'do_action'               => 'action',
+    'do_action_ref_array'     => 'action',
 ];
 
 const DECLARATION_MODIFIERS = [
@@ -100,7 +114,12 @@ if ($listVersions) {
     exit(0);
 }
 
-$groups = [];
+$groups        = [];
+$versionsByKey = [];
+
+foreach ($entries as $entry) {
+    $versionsByKey[$entry['kind'] . ' ' . $entry['symbol']][$entry['version'] . ' (' . $entry['marker'] . ')'] = $entry['version'];
+}
 
 foreach ($entries as $entry) {
     if ($versionFilter !== null && !versionMatches($entry['version'], $versionFilter)) {
@@ -133,6 +152,23 @@ foreach ($groups as $group) {
 
     foreach (array_keys($group['notes']) as $note) {
         echo str_repeat(' ', 10) . "note: {$note}\n";
+    }
+
+    $otherVersions = array_keys(array_filter(
+        $versionsByKey[$group['kind'] . ' ' . $group['symbol']],
+        static fn ($version) => !isset($group['versions'][$version])
+    ));
+
+    if ($otherVersions !== []) {
+        echo str_repeat(' ', 10) . 'note: also deprecated at ' . implode(', ', $otherVersions) . "\n";
+    }
+
+    foreach (array_keys($group['locations']) as $location) {
+        if (array_filter(BUNDLED_LIBRARY_DIRECTORIES, static fn ($directory) => str_starts_with($location, $directory)) !== []) {
+            echo str_repeat(' ', 10) . "note: bundled library; the version may be the library's own, not WordPress's\n";
+
+            break;
+        }
     }
 }
 
@@ -219,6 +255,16 @@ function scanFile(string $relative, string $source, array &$entries): void
             $isFileDoc         = $isFirstDocComment && str_contains($token[1], '@package');
             $isFirstDocComment = false;
 
+            $location = $relative . ':' . $token[2];
+
+            if (preg_match_all('/@since[ \t]+(\S+)[ \t]+([^\n]*\b(?:parameter|argument)\b[^\n]*\bdeprecated\b[^\n]*)/i', $token[1], $sinceMatches, PREG_SET_ORDER)) {
+                $symbol = describeDeclaration($tokens, $i, $scopes)[1];
+
+                foreach ($sinceMatches as $sinceMatch) {
+                    $entries[] = ['kind' => 'argument', 'symbol' => $symbol, 'version' => $sinceMatch[1], 'marker' => 'since', 'note' => trim($sinceMatch[2]), 'location' => $location];
+                }
+            }
+
             if (!preg_match('/@deprecated\b[ \t]*([^\s*]*)([^\n]*)/', $token[1], $match)) {
                 continue;
             }
@@ -230,8 +276,6 @@ function scanFile(string $relative, string $source, array &$entries): void
             if ($kind === 'hookdoc') {
                 continue;
             }
-
-            $location = $relative . ':' . $token[2];
 
             $entries[] = ['kind' => $kind, 'symbol' => $symbol, 'version' => $version, 'marker' => 'tag', 'note' => $note, 'location' => $location];
 
@@ -289,6 +333,10 @@ function describeDeclaration(array $tokens, int $docIndex, array $scopes): array
 {
     $class = currentClass($scopes);
 
+    if ($scopes !== [] && end($scopes)['type'] === 'function') {
+        return describeStatement($tokens, $docIndex);
+    }
+
     for ($i = $docIndex + 1, $count = count($tokens); $i < $count; $i++) {
         $token = $tokens[$i];
         $id    = is_array($token) ? $token[0] : $token;
@@ -320,7 +368,7 @@ function describeDeclaration(array $tokens, int $docIndex, array $scopes): array
         }
 
         if ($id === T_VARIABLE) {
-            return $class === null ? ['other', $token[1]] : ['property', "{$class}::{$token[1]}"];
+            return $class === null ? describeStatement($tokens, $docIndex) : ['property', "{$class}::{$token[1]}"];
         }
 
         if ($id === T_STRING && in_array($token[1], ['apply_filters_deprecated', 'do_action_deprecated'], true)) {
@@ -343,17 +391,49 @@ function describeDeclaration(array $tokens, int $docIndex, array $scopes): array
     return ['other', ''];
 }
 
+/**
+ * A docblock inside a function body, or above a file-level variable, documents a statement, not a declaration.
+ * A statement that fires a deprecated hook is already covered by that call's own entry; one that fires a plain
+ * hook or defines a constant names what the docblock deprecates.
+ */
+function describeStatement(array $tokens, int $docIndex): array
+{
+    $first = null;
+
+    for ($i = $docIndex + 1, $count = count($tokens); $i < $count; $i++) {
+        $token = $tokens[$i];
+        $id    = is_array($token) ? $token[0] : $token;
+
+        if ($id === ';' || $id === '{') {
+            break;
+        }
+
+        if ($id === T_STRING && in_array($token[1], ['apply_filters_deprecated', 'do_action_deprecated'], true)) {
+            return ['hookdoc', ''];
+        }
+
+        if ($id === T_STRING && isset(STATEMENT_KINDS[$token[1]]) && ($open = nextSignificantIndex($tokens, $i)) !== null && $tokens[$open] === '(') {
+            return [STATEMENT_KINDS[$token[1]], unquote(readArguments($tokens, $open)[0] ?? '')];
+        }
+
+        if ($first === null && !in_array($id, [T_WHITESPACE, T_COMMENT], true)) {
+            $first = trim(is_array($token) ? $token[1] : $token);
+        }
+    }
+
+    return ['other', (string) $first];
+}
+
 function resolveSymbol(string $argument, array $scopes, string $relative): string
 {
     $class    = currentClass($scopes);
     $function = currentFunction($scopes);
 
     return match (true) {
-        $argument === '__FUNCTION__'                             => (string) $function,
-        $argument === '__METHOD__'                               => $class === null ? (string) $function : "{$class}::{$function}",
-        $argument === '__CLASS__' || $argument === 'self::class' => (string) $class,
-        str_contains($argument, '__FILE__')                      => $relative,
-        default                                                  => unquote($argument),
+        in_array($argument, ['__FUNCTION__', '__METHOD__'], true) => $class === null ? (string) $function : "{$class}::{$function}",
+        $argument === '__CLASS__' || $argument === 'self::class'  => (string) $class,
+        str_contains($argument, '__FILE__')                       => $relative,
+        default                                                   => unquote($argument),
     };
 }
 

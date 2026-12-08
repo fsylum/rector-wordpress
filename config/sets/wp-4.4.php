@@ -35,6 +35,9 @@ return static function (RectorConfig $rectorConfig): void {
     /*
      * TODO: these are not handled currently
      *
+     * ARGUMENTS
+     * - WP_Users_List_Table::single_row:3 (unused, but $numposts follows it)
+     *
      * FUNCTIONS
      * - create_empty_blog
      * - get_admin_users_for_domain

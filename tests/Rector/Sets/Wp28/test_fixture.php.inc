@@ -41,6 +41,9 @@ echo wp_specialchars($text, ENT_QUOTES);
 unregister_sidebar_widget('foo');
 unregister_widget_control('foo');
 
+remove_filter('tagsperpage', 'foo');
+has_filter('tagsperpage', 'foo');
+
 ?>
 -----
 <?php
@@ -85,5 +88,8 @@ echo wp_specialchars($text, ENT_QUOTES);
 
 wp_unregister_sidebar_widget('foo');
 wp_unregister_widget_control('foo');
+
+remove_filter('edit_tags_per_page', 'foo');
+has_filter('edit_tags_per_page', 'foo');
 
 ?>

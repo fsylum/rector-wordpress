@@ -17,9 +17,13 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(ArgumentValueReplacerRector::class, [
         new FunctionArgumentValueReplacement('add_action', 0, 'refresh_blog_details', 'clean_site_cache'),
+        new FunctionArgumentValueReplacement('has_action', 0, 'refresh_blog_details', 'clean_site_cache'),
+        new FunctionArgumentValueReplacement('remove_action', 0, 'refresh_blog_details', 'clean_site_cache'),
     ]);
 
     $rectorConfig->ruleWithConfiguration(RenameMethodRector::class, [
+        new MethodCallRename('WP_Roles', '_init', 'for_site'),
+        new MethodCallRename('WP_Roles', 'reinit', 'for_site'),
         new MethodCallRename('WP_User', 'for_blog', 'for_site'),
     ]);
 
@@ -50,7 +54,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - WP_Community_Events::maybe_log_events_response
      * - WP_Customize_New_Menu_Control::render_content
      * - WP_Customize_New_Menu_Section::render
-     * - WP_Roles::_init
      * - WP_User::_init_caps
      */
 };

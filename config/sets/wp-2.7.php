@@ -23,6 +23,7 @@ return static function (RectorConfig $rectorConfig): void {
 
     $rectorConfig->ruleWithConfiguration(RenameFunctionRector::class, [
         'get_commentdata' => 'get_comment',
+        'tinymce_include' => 'wp_tiny_mce',
     ]);
 
     /*
@@ -30,6 +31,9 @@ return static function (RectorConfig $rectorConfig): void {
      *
      * ARGUMENTS
      * - load_plugin_textdomain:2
+     *
+     * FILES
+     * - wp-admin/options.php (posting settings not registered with register_setting())
      *
      * METHODS
      * - WP_Filesystem_Base::find_base_dir
