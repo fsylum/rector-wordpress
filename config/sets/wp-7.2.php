@@ -54,6 +54,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp-admin/includes/noop.php
      * - wp-admin/load-scripts.php
      * - wp-admin/load-styles.php
+     * - wp-includes/php-ai-client/src/Files/DTO/File.php (local file path passed to File::__construct)
      * - wp-includes/sitemaps/class-wp-sitemaps-stylesheet.php
      *
      * FILTERS
@@ -73,6 +74,7 @@ return static function (RectorConfig $rectorConfig): void {
      * - wp_kses_html_error
      *
      * METHODS
+     * - PHPMailer\PHPMailer\PHPMailer::parseAddresses (deprecated by the bundled PHPMailer 7.2.0, shipped in WP 7.2)
      * - WP_Block_Parser::next_token
      * - WP_Dependencies::get_etag
      * - WP_Scripts::in_default_dir
@@ -94,5 +96,6 @@ return static function (RectorConfig $rectorConfig): void {
      * - WP_Styles::$do_concat
      * - WP_Styles::$print_code
      * - WP_Styles::$print_html
+     * - WP_Textdomain_Registry::$domains_with_translations
      */
 };
