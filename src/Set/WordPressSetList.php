@@ -59,6 +59,7 @@ final class WordPressSetList
     public const WP_6_9               = __DIR__ . '/../../config/sets/wp-6.9.php';
     public const WP_7_0               = __DIR__ . '/../../config/sets/wp-7.0.php';
     public const WP_7_1               = __DIR__ . '/../../config/sets/wp-7.1.php';
+    public const WP_7_2               = __DIR__ . '/../../config/sets/wp-7.2.php';
     public const WP_EXTRA             = __DIR__ . '/../../config/sets/wp-extra.php';
     public const WP_EXTRA_OPINIONATED = __DIR__ . '/../../config/sets/wp-extra-opinionated.php';
 }

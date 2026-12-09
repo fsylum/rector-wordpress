@@ -59,4 +59,5 @@ final class WordPressLevelSetList
     public const UP_TO_WP_6_9  = __DIR__ . '/../../config/sets/level/up-to-wp-6.9.php';
     public const UP_TO_WP_7_0  = __DIR__ . '/../../config/sets/level/up-to-wp-7.0.php';
     public const UP_TO_WP_7_1  = __DIR__ . '/../../config/sets/level/up-to-wp-7.1.php';
+    public const UP_TO_WP_7_2  = __DIR__ . '/../../config/sets/level/up-to-wp-7.2.php';
 }
